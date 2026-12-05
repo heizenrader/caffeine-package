@@ -37,9 +37,9 @@ concurrency:
 
 env:
   PACKAGE_NAME: com.caffeine
-  # edxr-cli commit that has `edxr package check` and the publish readback (R15). Bump it on purpose.
-  EDXR_CLI_REF: f7476a4b79cdace182b62deb89c0a7cd0c60d55b
-  # UPM CLI release, checksum-verified (the same pin as package-nexus's Dockerfile.publish).
+  # edxr-cli commit that has `edxr package check`, the publish readback (R15) and the /v1 package paths (#94). Bump it on purpose.
+  EDXR_CLI_REF: cc2adb6f8e6594f436c194edffed185915466ed0
+  # UPM CLI release, checksum-verified (the same pin as nightly.yml).
   UPM_CLI_VERSION: v9.35.0
   UPM_CLI_SHA256: 5b4e125f380f6e0432f96ed71c8be55ecd89dbe6bf544e009cd44acd50583396
 
@@ -271,7 +271,7 @@ jobs:
           fi
           edxr package publish "$TARBALL" --env "$TARGET" --channel "$CHANNEL" 2>&1 | tee -a "$RUNNER_TEMP/publish.log"
 
-      # The Nexus publisher's alerts, through the staff alert API (POST /api/ddd/package-alert, via the gateway):
+      # Package alerts, through the staff alert API (POST /v1/admin/package-alerts, via the gateway):
       # release_refused when a release check failed, upload_unverified when the R15 readback failed after the
       # version was registered, publish_failed for anything else. A failure here never masks the run's failure.
       - name: Raise the package alert
@@ -311,9 +311,9 @@ jobs:
           fi
           version=$(jq -r '.version // empty' package.json 2>/dev/null || true)
           if [ "$TARGET" = prod ]; then
-            url=https://api.educationxr.com/api/ddd/package-alert; key="$ALERT_KEY_PROD"
+            url=https://api.educationxr.com/v1/admin/package-alerts; key="$ALERT_KEY_PROD"
           else
-            url=https://dev.api.educationxr.com/api/ddd/package-alert; key="$ALERT_KEY_DEV"
+            url=https://dev.api.educationxr.com/v1/admin/package-alerts; key="$ALERT_KEY_DEV"
           fi
           if [ -z "$key" ]; then
             echo "::warning::no alert key for $TARGET (EDXR_ALERT_API_KEY / EDXR_ALERT_API_KEY_DEV), so the $kind alert was not sent"
