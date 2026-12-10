@@ -72,41 +72,97 @@ namespace Microsoft.MixedReality.GraphicsTools.Editor
         public float LineThickness { get => lineThickness; set => lineThickness = value; }
 
         /// <summary>
-        /// Handles getting the settings from a .asset file or creating a new one.
+        /// The settings from the .asset file, or default settings kept in memory until the user changes one.
         /// </summary>
+        /// <remarks>
+        /// EducationXR change: this never writes to the project. Unity creates the Measure Tool (and its window, when a
+        /// layout has one) while it loads the window layout. The original code created Assets/Editor and the .asset here,
+        /// with an AssetDatabase.Refresh(); a refresh in the middle of the layout load leaves no windows, so a project's
+        /// first open stopped on Unity's "Missing Default Layout" dialog, and every project got a MeasureToolSettings.asset.
+        /// The settings are now saved only when the user changes one (<see cref="BindSettings"/>).
+        /// </remarks>
         /// <returns>Returns the current settings for the Measure Tool</returns>
         internal static MeasureToolSettings GetOrCreateSettings()
         {
             var settings = AssetDatabase.LoadAssetAtPath<MeasureToolSettings>(MeasureToolSettingsPath);
-            if (settings == null)
+            if (settings != null)
             {
-                settings = CreateInstance<MeasureToolSettings>();
-                if (!AssetDatabase.IsValidFolder("Assets/Editor"))
-                {
-                    AssetDatabase.CreateFolder("Assets", "Editor");
-                    AssetDatabase.Refresh();
-                }
-                settings.mode = ToolMode.Auto;
-                settings.unit = ToolUnits.Millimeter;
-                settings.scale = ToolScale.World;
-
-                settings.lineColor = Color.black;
-                settings.handlesSize = 0.01f;
-                settings.handlesColor = Color.white;
-                settings.textSize = 16f;
-                settings.textColor = Color.yellow;
-                settings.offset = 0.03f;
-                settings.lineThickness = 4f;
-
-                AssetDatabase.CreateAsset(settings, MeasureToolSettingsPath);
-                AssetDatabase.SaveAssets();
+                return settings;
             }
-            return settings;
+
+            if (unsavedSettings == null)
+            {
+                // Domain reloads clear the static field, not the object (DontSave): find it again so everything shares one.
+                foreach (var existing in Resources.FindObjectsOfTypeAll<MeasureToolSettings>())
+                {
+                    if (!EditorUtility.IsPersistent(existing))
+                    {
+                        unsavedSettings = existing;
+                        break;
+                    }
+                }
+            }
+
+            if (unsavedSettings == null)
+            {
+                // The field initializers hold the defaults (Auto, Millimeter, World, ...).
+                unsavedSettings = CreateInstance<MeasureToolSettings>();
+                unsavedSettings.hideFlags = HideFlags.DontSave;
+            }
+
+            return unsavedSettings;
         }
 
         internal static SerializedObject GetSerializedSettings()
         {
             return new SerializedObject(GetOrCreateSettings());
+        }
+
+        /// <summary>
+        /// Binds a settings UI (<see cref="SettingsUI"/>) to the settings, and saves them to the .asset file the first
+        /// time the user changes one.
+        /// </summary>
+        internal static void BindSettings(VisualElement root)
+        {
+            var serializedSettings = GetSerializedSettings();
+            root.Bind(serializedSettings);
+            root.TrackSerializedObjectValue(serializedSettings, _ => SaveWhenChanged());
+        }
+
+        // Default settings, until the user changes one and they are saved to MeasureToolSettingsPath.
+        private static MeasureToolSettings unsavedSettings;
+        private static bool saveQueued;
+
+        private static void SaveWhenChanged()
+        {
+            if (saveQueued || unsavedSettings == null || EditorUtility.IsPersistent(unsavedSettings))
+            {
+                return;
+            }
+
+            // Not from inside the UI's change callback: save once the editor is idle. No AssetDatabase.Refresh() is needed.
+            saveQueued = true;
+            EditorApplication.delayCall += () =>
+            {
+                saveQueued = false;
+                var settings = unsavedSettings;
+                if (settings == null || EditorUtility.IsPersistent(settings)
+                    || AssetDatabase.LoadAssetAtPath<MeasureToolSettings>(MeasureToolSettingsPath) != null)
+                {
+                    return;
+                }
+
+                if (!AssetDatabase.IsValidFolder("Assets/Editor"))
+                {
+                    AssetDatabase.CreateFolder("Assets", "Editor");
+                }
+
+                // The same object becomes the asset, so the open settings UIs stay bound to it.
+                settings.hideFlags = HideFlags.None;
+                AssetDatabase.CreateAsset(settings, MeasureToolSettingsPath);
+                AssetDatabase.SaveAssets();
+                unsavedSettings = null;
+            };
         }
 
         /// <summary>
@@ -121,10 +177,8 @@ namespace Microsoft.MixedReality.GraphicsTools.Editor
             {
                 activateHandler = (searchContext, rootElement) =>
                 {
-                    var settings = MeasureToolSettings.GetSerializedSettings();
-
                     rootElement.Add(SettingsUI());
-                    rootElement.Bind(settings);
+                    BindSettings(rootElement);
                 },
                 keywords = new HashSet<string>(new[] { "Measure", "Tool" })
             };
