@@ -72,7 +72,7 @@ Variable (pure-data) nodes have none of the above — no Flow input, no `exit`. 
 |---|---|
 | [Analytics](/docs/category/analytics) | Emit analytic events from a Flow Graph. |
 | [AR](./AR/overview)                                | Turn the viewer's augmented-reality mode on/off and check whether it's active. |
-| [LMS](/docs/category/lms)             | Report what learners do in a course to the LMS's learning record store (Send xAPI Statement). |
+| [LMS](/docs/category/lms)             | Report what learners do in a course to the LMS's learning record store (Send Learning Record), and mark the course complete with its pass/fail and score (Mark Course Complete). |
 | [Viewer](/docs/category/viewer)       | Side-menu and viewer-shell control. |
 | [XR](/docs/category/xr)               | XR-rig and runtime hooks. |
 

@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.26-rc.1] - 12.10.2026
+
+### New
+- **Projects opened from the EducationXR Hub share its sign-in.** A project the Hub marks (`UserSettings/EducationXR/SharedSession.json`) uses the Hub's account and organization, with no separate sign-in in the editor, and follows sign-ins, organization changes and sign-outs made in the Hub. Signing out in such a project asks first, because it signs out everywhere. Projects without the marker keep their own sign-in, as before.
+
+### Changed
+- **Caffeine talks to EducationXR through one address.** Every request now goes through the EducationXR API gateway, so Caffeine no longer downloads a list of service addresses when it starts. Packages built on Caffeine should move to the new `ApiGateway` API: the old `Config.URIs` still works in this release, with a warning, and is removed in the next one.
+
+### Improved
+- **The publishing page has its own clock and refreshed icons.**
+
+### Fixed
+- **A new project's first open no longer stops on Unity's "Missing Default Layout" dialog.** The Measure Tool from MRTK Graphics Tools created its settings file while Unity was loading the window layout, which left Unity with no windows. It now uses default settings until you change one, and no longer adds `Assets/Editor/MeasureToolSettings.asset` to every project.
+
 ## [1.1.25] - 11.03.2026
 
 ### Fixed

@@ -21,7 +21,15 @@ namespace Caffeine.Editor.Management.Processes
             
             // 1 - Start Session (Tracks Session Data)
             StartSession();
-            
+
+            // A builder stopped mid-build can have left glTF models with their
+            // images written out as files, and (web) a texture's ASTC override
+            // in its .meta: put both right before this build imports anything
+            // for its desktop bundle. The models first: the phone pass's
+            // journal holds the image files' .meta too.
+            foreach (var line in ModelImagePass.RecoverFromAnUnfinishedPass()) LogImmediate(line);
+            foreach (var line in PhoneTexturePass.RecoverFromAnUnfinishedPass()) LogImmediate(line);
+
             // 2 - Begin Package Pass To Confirm Required Packages  // 3 Is Resumed From Within PackagePass
             Management.PackagePass.Begin();
             Debug.Log("C001.1 - StartBuildForScenePackagePath - Finish Point");
@@ -84,6 +92,14 @@ namespace Caffeine.Editor.Management.Processes
                         }
                     }
                     
+                    if (arg == "-publishId")
+                    {
+                        if (i + 1 < args.Length && !string.IsNullOrEmpty(args[i + 1]))
+                        {
+                            SessionManager.PublishId = args[i + 1];
+                        }
+                    }
+
                     if (arg.StartsWith("-buildLog"))
                     {
                         if (i + 1 < args.Length)
