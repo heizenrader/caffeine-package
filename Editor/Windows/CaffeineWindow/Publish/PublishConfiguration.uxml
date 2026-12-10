@@ -153,7 +153,6 @@
                                     <ui:VisualElement name="Badge" class="pub-card__badge pub-platform-card__badge">
                                         <ui:Label name="BadgeGlyph" text="" class="pub-card__badge-glyph" />
                                     </ui:VisualElement>
-                                    <ui:Button name="FixButton" class="pub-card__fix pub-platform-card__fix" />
                                 </ui:VisualElement>
                                 <ui:VisualElement name="Mac" class="pub-card pub-card--platform">
                                     <ui:VisualElement name="Icon" class="pub-platform-card__icon" />
@@ -162,7 +161,6 @@
                                     <ui:VisualElement name="Badge" class="pub-card__badge pub-platform-card__badge">
                                         <ui:Label name="BadgeGlyph" text="" class="pub-card__badge-glyph" />
                                     </ui:VisualElement>
-                                    <ui:Button name="FixButton" class="pub-card__fix pub-platform-card__fix" />
                                 </ui:VisualElement>
                                 <ui:VisualElement name="iOS" class="pub-card pub-card--platform">
                                     <ui:VisualElement name="Icon" class="pub-platform-card__icon" />
@@ -171,7 +169,6 @@
                                     <ui:VisualElement name="Badge" class="pub-card__badge pub-platform-card__badge">
                                         <ui:Label name="BadgeGlyph" text="" class="pub-card__badge-glyph" />
                                     </ui:VisualElement>
-                                    <ui:Button name="FixButton" class="pub-card__fix pub-platform-card__fix" />
                                 </ui:VisualElement>
                             </ui:VisualElement>
                             <ui:VisualElement name="PlatformRowBottom" class="pub-card-grid__row">
@@ -182,7 +179,6 @@
                                     <ui:VisualElement name="Badge" class="pub-card__badge pub-platform-card__badge">
                                         <ui:Label name="BadgeGlyph" text="" class="pub-card__badge-glyph" />
                                     </ui:VisualElement>
-                                    <ui:Button name="FixButton" class="pub-card__fix pub-platform-card__fix" />
                                 </ui:VisualElement>
                                 <ui:VisualElement name="VisionOS" class="pub-card pub-card--platform">
                                     <ui:VisualElement name="Icon" class="pub-platform-card__icon" />
@@ -191,7 +187,6 @@
                                     <ui:VisualElement name="Badge" class="pub-card__badge pub-platform-card__badge">
                                         <ui:Label name="BadgeGlyph" text="" class="pub-card__badge-glyph" />
                                     </ui:VisualElement>
-                                    <ui:Button name="FixButton" class="pub-card__fix pub-platform-card__fix" />
                                 </ui:VisualElement>
                                 <ui:VisualElement name="Web" class="pub-card pub-card--platform">
                                     <ui:VisualElement name="Icon" class="pub-platform-card__icon" />
@@ -200,7 +195,6 @@
                                     <ui:VisualElement name="Badge" class="pub-card__badge pub-platform-card__badge">
                                         <ui:Label name="BadgeGlyph" text="" class="pub-card__badge-glyph" />
                                     </ui:VisualElement>
-                                    <ui:Button name="FixButton" class="pub-card__fix pub-platform-card__fix" />
                                 </ui:VisualElement>
                                 <ui:VisualElement name="PlatformRowFiller" class="pub-card-grid__filler" />
                             </ui:VisualElement>

@@ -3,6 +3,7 @@ namespace Caffeine.Editor.Management.Processes
 {
     using System;
     using System.IO;
+    using System.Threading;
     using System.Threading.Tasks;
     using Caffeine.Auth.Tools;
     using Caffeine.Editor.Ext;
@@ -14,12 +15,14 @@ namespace Caffeine.Editor.Management.Processes
     using Caffeine.Runtime.Transfers.Tokens;
     using Caffeine.Utilities;
     using Newtonsoft.Json;
+    using UnityEditor;
     using UnityEngine;
     using System.Linq;
     using System.Collections.Generic;
     using Build.Protocol;
     using Build.Session;
     using Caffeine.Services;
+    using Caffeine.Services.Content;
     using Caffeine.Services.Content.Requests;
 
 
@@ -81,21 +84,147 @@ namespace Caffeine.Editor.Management.Processes
             }
         }
 
-        public static async Task<bool> UploadAssemblyAssetForNode(string assetType, Node node)
+        public static Task<bool> UploadAssemblyAssetForNode(string assetType, Node node)
+            => UploadTemporaryFileForNode("CaffeinePlus.dll", "Assembly", assetType, node);
+
+        /// <summary>
+        /// The Caffeine+ symbols (CaffeinePlus.pdb, design §16 #1), right after
+        /// the DLL, as an asset of their own type (<c>&lt;assembly tag&gt;_PDB</c>)
+        /// with the same PublishId (UploadAssetAsync stamps it). Best-effort: no
+        /// pdb, or one that fails to upload or takes longer than
+        /// AssemblySymbols.UploadLimit, is logged and never fails the publish;
+        /// the course's errors then just have no lines. A pdb without the mark of a
+        /// compile that mapped the builder project's folder is never sent (review
+        /// B-2, re-review B3-3).
+        ///
+        /// Ending an unfinished version (review B N5, re-review B3): storage makes
+        /// the version at the transfer's init, and the engine names it from then on
+        /// (ITransfer.AssetVersionId). Past the limit the transfer is cancelled
+        /// through its token and its version terminated; still running after the
+        /// grace, it is ended before this returns; the builder exiting mid-transfer
+        /// ends it too (the quit handler, which stays until the transfer has really
+        /// ended). A builder that is killed (a cancel or a stop: SIGKILL) runs none
+        /// of this, and its version stays pending (accepted: storage has no sweep of
+        /// pending versions yet, a platform-wide gap).
+        /// </summary>
+        public static async Task<bool> UploadAssemblySymbolsForNode(string assetType, Node node)
         {
-            Log($"Starting Assembly Upload");
+            try
+            {
+                if (string.IsNullOrEmpty(assetType)) return false;
+                var symbolsPath = Path.GetFullPath(Path.Combine(Paths.DataPath, "..", "Temporary", AssemblySymbols.FileName));
+                if (!File.Exists(symbolsPath))
+                {
+                    Log("No Assembly Symbols To Upload - Publishing Without Them");
+                    return false;
+                }
+                if (!AssemblySymbols.HasMappedMark(symbolsPath))
+                {
+                    Log("Assembly Symbols Not Uploaded - No Mark Of A Compile That Mapped The Builder Project's Folder, So They Could Name It");
+                    return false;
+                }
+
+                // Bounded (review B M12): a stalled transfer never holds the publish up.
+                EditorApplication.quitting += EndSymbolsTransferAtExit;
+                _symbolsFilePath = symbolsPath;
+                Task<bool> transfer = null;
+                bool uploaded;
+                try
+                {
+                    uploaded = await AssemblySymbols.WithinLimit(
+                        cancel => transfer = UploadTemporaryFileForNode(AssemblySymbols.FileName, "Assembly Symbols", assetType, node, cancel, endAtExit: true),
+                        AssemblySymbols.UploadLimit,
+                        abandon: EndAbandonedSymbolsTransfer);
+                }
+                finally
+                {
+                    if (transfer == null || transfer.IsCompleted) ForgetSymbolsTransfer();
+                    else _ = transfer.ContinueWith(_ => ForgetSymbolsTransfer(), TaskScheduler.Default);
+                }
+                if (!uploaded) Log("Assembly Symbols Not Uploaded - Publishing Without Them");
+                return uploaded;
+            }
+            catch (Exception e)
+            {
+                Log("Assembly Symbols Not Uploaded - Publishing Without Them: " + e.Message);
+                return false;
+            }
+        }
+
+        // The symbols transfer in flight and its file: what an exit mid-transfer, or the
+        // abandon after the grace, ends (review B N5). Its storage version is the engine's
+        // (ITransfer.AssetVersionId), known from the transfer's init, read when it is ended.
+        private static ITransfer _symbolsTransfer;
+        private static string _symbolsFilePath;
+
+        // How long an exit waits for storage to end the unfinished version.
+        private static readonly TimeSpan ExitTerminateBound = TimeSpan.FromSeconds(10);
+
+        // How long a cancelled upload waits for storage's terminate (within AssemblySymbols.UploadLimitGrace).
+        private static readonly TimeSpan TerminateBound = TimeSpan.FromSeconds(15);
+
+        // The transfer has ended (or was never started): the quit handler goes.
+        private static void ForgetSymbolsTransfer()
+        {
+            EditorApplication.quitting -= EndSymbolsTransferAtExit;
+            _symbolsTransfer = null;
+        }
+
+        // Review B N5 (1): the grace ran out with the transfer still going: its resume token
+        // is dropped, and it is cancelled and its version terminated (WithinLimit bounds this).
+        private static async Task EndAbandonedSymbolsTransfer()
+        {
+            var transfer = _symbolsTransfer;
+            if (!string.IsNullOrEmpty(_symbolsFilePath)) Utilities.TransferTokens.DeleteTransferToken(_symbolsFilePath);
+            using var bound = new CancellationTokenSource(AssemblySymbols.AbandonBound);
+            // The version logged is the one EndAsync read after its cancel (final review B4-2).
+            var end = await UnfinishedUpload.EndAsync(transfer, "the Caffeine+ symbols upload was still running past its time limit", bound.Token);
+            Log(end.Version == 0 ? "Assembly Symbols Upload Given Up Before Storage Named Its Version - None Known To End"
+                : end.Terminated ? $"Assembly Symbols Upload Given Up - Version {end.Version} Terminated"
+                : $"Assembly Symbols Upload Given Up - Version {end.Version} Not Terminated; It Stays Pending");
+        }
+
+        // EditorApplication.quitting while the symbols upload: the transfer is cancelled and
+        // its version terminated before the process goes, off this (the quitting) thread and
+        // bounded. Not ended in time, it stays pending.
+        private static void EndSymbolsTransferAtExit()
+        {
+            var transfer = _symbolsTransfer;
+            if (transfer == null) return;
+            var end = default(UnfinishedUpload.Result);
+            var ended = AssemblySymbols.EndBeforeExit(async () =>
+                {
+                    end = await UnfinishedUpload.EndAsync(transfer, "the builder exited while the Caffeine+ symbols uploaded");
+                    return end.Terminated;
+                },
+                ExitTerminateBound);
+            // The version EndAsync read after its cancel (final review B4-2); when the bound ran
+            // out first, the transfer's own, read now, after that cancel.
+            var version = ended ? end.Version : transfer.AssetVersionId;
+            Log(version == 0 ? "Assembly Symbols Upload Cancelled At Exit Before Storage Named Its Version"
+                : ended ? $"Assembly Symbols Upload Ended At Exit - Version {version} Terminated"
+                : $"Assembly Symbols Upload Not Ended At Exit - Version {version} Stays Pending");
+        }
+
+        // A file the Caffeine+ compile wrote into <project>/Temporary, uploaded as
+        // assetType. "what" names it in the log lines ("Starting Assembly Upload").
+        // Cancelling cancel stops the transfer and terminates its unfinished version;
+        // endAtExit makes it the transfer an exit ends (the symbols').
+        private static async Task<bool> UploadTemporaryFileForNode(string fileName, string what, string assetType, Node node, CancellationToken cancel = default, bool endAtExit = false)
+        {
+            Log($"Starting {what} Upload");
 
             var jwtPath = SessionManager.JWTPath;
             if (string.IsNullOrEmpty(jwtPath))
             {
-                Log($"Failed Assembly Upload - Session Inactive");
+                Log($"Failed {what} Upload - Session Inactive");
                 return false;
             }
             
-            var assemblyAssetPath = Path.GetFullPath(Path.Combine(Paths.DataPath, "..", "Temporary", "CaffeinePlus.dll"));
+            var assemblyAssetPath = Path.GetFullPath(Path.Combine(Paths.DataPath, "..", "Temporary", fileName));
             if (string.IsNullOrEmpty(assemblyAssetPath) || !File.Exists(assemblyAssetPath))
             {
-                Log("Failed Assembly Upload - No Assembly Found");
+                Log($"Failed {what} Upload - No {what} Found");
                 return false;
             }
             
@@ -105,15 +234,20 @@ namespace Caffeine.Editor.Management.Processes
             var fileInfo = new FileInfo(assemblyAssetPath);
             if (!fileInfo.Exists)
             {
-                Log("Failed Assembly Upload - No Assembly Found");
+                Log($"Failed {what} Upload - No {what} Found");
                 return false;
             }
 
             var remoteAsset = await GetAsset(assetType, node, assemblyAssetPath).ConfigureAwait(true);
             if (remoteAsset == null)
             {
-                Log($"Failed To Create Assembly On Remote");
+                Log($"Failed To Create {what} On Remote");
                 return false; 
+            }
+            if (cancel.IsCancellationRequested)
+            {
+                Log($"{what} Upload Ran Past Its Time Limit");
+                return false;
             }
             
             remoteAsset.Length = fileInfo.Length;
@@ -133,7 +267,7 @@ namespace Caffeine.Editor.Management.Processes
 
             try
             {
-                var completedAsset = await UploadAssetAsync(remoteAsset, assemblyAssetPath, progressAction);
+                var completedAsset = await UploadAssetAsync(remoteAsset, assemblyAssetPath, progressAction, cancel, endAtExit);
                 if (completedAsset != null) await AssetCache.SetInstalledAsset(completedAsset);
                 return completedAsset != null;
             }
@@ -207,7 +341,7 @@ namespace Caffeine.Editor.Management.Processes
             }
         }
 
-        public static async Task<Asset> UploadAssetAsync(Asset asset, string filePath, Action<ITransfer, double> progress)
+        public static async Task<Asset> UploadAssetAsync(Asset asset, string filePath, Action<ITransfer, double> progress, CancellationToken cancel = default, bool endAtExit = false)
         {
             using var upload = TransferFactory.CreateUpload(asset.Id, asset.Name, filePath);
             var course = UnityEngine.Object.FindObjectOfType<Caffeine.Runtime.Course.Course>();
@@ -217,6 +351,7 @@ namespace Caffeine.Editor.Management.Processes
                 EditorVersion   = Application.unityVersion,
                 CaffeineVersion = Info.Version,
                 Note            = course?.PublishSettings?.Notes ?? "",
+                PublishId       = SessionManager.PublishId ?? "",
             });
 
             upload.SetMetadata(new UploadContext
@@ -241,6 +376,13 @@ namespace Caffeine.Editor.Management.Processes
                 Log($"Upload Error ({error.Kind}): {error.Message}");
             };
 
+            if (endAtExit) _symbolsTransfer = upload;
+            using var cancelTransfer = cancel.Register(() =>
+            {
+                try { upload.Cancel(); }
+                catch (Exception) { /* swallow-ok: a transfer already ended has nothing to cancel */ }
+            });
+
             var transferToken = Utilities.TransferTokens.GetTransferToken(filePath);
 
             if (transferToken == null)
@@ -248,11 +390,14 @@ namespace Caffeine.Editor.Management.Processes
                 await upload.StartAsync(async (string token) =>
                 {
                     // Skip on Cancel only — Stop's final emit must reach disk so resume picks up.
-                    if (upload.IsCancelled) return;
+                    // The token's cancel counts too: Cancel() only marks the transfer
+                    // pending-cancelled, and a part that lands meanwhile must not save a resume
+                    // token after EndUnfinished dropped it (re-review B2).
+                    if (!UnfinishedUpload.KeepsResumeToken(upload, cancel)) return;
                     await Utilities.TransferTokens.SaveTransferToken(token, filePath);
                 });
 
-                return uploadError ? null : upload.CompletedAsset;
+                return await Ended(upload, uploadError, filePath, cancel);
             }
             else
             {
@@ -265,13 +410,39 @@ namespace Caffeine.Editor.Management.Processes
 
                 await upload.ResumeAsync(transferToken, async (string token) =>
                 {
-                    // Skip on Cancel only — Stop's final emit must reach disk so resume picks up.
-                    if (upload.IsCancelled) return;
+                    // As in StartAsync: never a resume token once a cancel is pending.
+                    if (!UnfinishedUpload.KeepsResumeToken(upload, cancel)) return;
                     await Utilities.TransferTokens.SaveTransferToken(token, filePath);
                 });
 
-                return uploadError ? null : upload.CompletedAsset;
+                return await Ended(upload, uploadError, filePath, cancel);
             }
+        }
+
+        // The transfer returned. Cancelled through its token (its time limit) and unfinished:
+        // its version is ended here, with that cause (EndUnfinished). A transfer that failed on
+        // its own is the engine's to end, with the real cause (re-review B3-5: ThreadedUpload
+        // terminates its version on an error with the error's reason); otherwise the asset or null.
+        private static async Task<Asset> Ended(ITransfer upload, bool uploadError, string filePath, CancellationToken cancel)
+        {
+            if (cancel.IsCancellationRequested && !upload.IsComplete) return await EndUnfinished(upload, filePath);
+            return uploadError ? null : upload.CompletedAsset;
+        }
+
+        // A transfer cancelled through its token (review B N5): its version, the one its init
+        // made (ITransfer.AssetVersionId), is terminated through storage's terminate route
+        // (bounded, awaited, so the builder never exits first) and its resume token dropped (a
+        // terminated version can't be resumed).
+        private static async Task<Asset> EndUnfinished(ITransfer upload, string filePath)
+        {
+            Utilities.TransferTokens.DeleteTransferToken(filePath);
+            using var bound = new CancellationTokenSource(TerminateBound);
+            // The version logged is the one EndAsync read after its cancel (final review B4-2).
+            var end = await UnfinishedUpload.EndAsync(upload, "the upload ran past its time limit", bound.Token);
+            Log(end.Version == 0 ? "Upload Cancelled Before Storage Named Its Version - None Known To End"
+                : end.Terminated ? $"Upload Cancelled - Version {end.Version} Terminated"
+                : $"Upload Cancelled - Version {end.Version} Not Terminated; It Stays Pending");
+            return null;
         }
         
         private static void Log(string message)
