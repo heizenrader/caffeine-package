@@ -32,8 +32,8 @@ env:
   PACKAGE_NAME: com.caffeine
   CHANNEL: nightly
   TARGET: prod
-  # edxr-cli commit that has `edxr package check`, the publish readback (R15) and the /v1 package paths (#94): the same pin as publish.yml.
-  EDXR_CLI_REF: cc2adb6f8e6594f436c194edffed185915466ed0
+  # edxr-cli commit that has `edxr package check`, the publish readback (R15), the /v1 package paths (#94) and the start-upload retry (#115): the same pin as publish.yml.
+  EDXR_CLI_REF: bd07cb968d458db8a1843318777bba328fe54b7a
   # UPM CLI release, checksum-verified (the same pin as publish.yml).
   UPM_CLI_VERSION: v9.35.0
   UPM_CLI_SHA256: 5b4e125f380f6e0432f96ed71c8be55ecd89dbe6bf544e009cd44acd50583396
