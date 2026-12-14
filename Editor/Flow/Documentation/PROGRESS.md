@@ -8,6 +8,14 @@ This file lives at `Documentation/PROGRESS.md` and **does not ship to edxr-docs*
 **Total source nodes:** ~499 unique creator-facing menu paths (`[CreateNodeMenu("Flow/...")]` with non-empty path)
 **Last bulk-author session:** 2026-05-08 — **completed all categories**. Final push added 10 component codegen overviews (Animator ~85, AudioSource 7, Camera 26, Collider 2, Light 3, ParticleSystem 20, Renderer 1, Rigidbody 32, Transform 31, VideoPlayer 5) + 3 misc Lists nodes. ~190 nodes covered in this final push, ~210+ docs total this session.
 
+**Incremental, 2026-11-18:** the two LMS nodes' bodies redone (owner-approved design): no checkboxes, every port showing where its row applies, menus for Pass/fail and Success, blank boxes that say what blank means, a summary line and problems written in the node. The fields now match the node (owner: done clean, no migration): Mark Course Complete has passFail and an optional score, Send Learning Record has succeeded and a blank Answer given for not sent, with no send switches; both pages gained a "Fields" table and a note for courses made before. The console warnings use the node's new labels. **Mark Course Complete** moved in the add menu to `Flow/Actions/Mark Course Complete` (beside Exit Course); its page stays under `Components/LMS/`. **Send Learning Record** is offered in the add menu and node search only when the organization has the LMS on.
+
+**Incremental — 2026-11-05:** renamed **Send xAPI Statement** to **Send Learning Record** (owner, before any course used it): class `EdXR_SendLearningRecordNode`, menu `Flow/Actions/LMS/Send Learning Record`, page `Components/LMS/send-learning-record.md`. The node says what happened; the server picks the format (xAPI today). The custom verb is marked xAPI only.
+
+**Incremental — 2026-11-18:** **Mark Course Complete** (`Components/LMS/mark-course-complete.md`): "When is this course finished?" moved from Course Settings in the editor to the course's LMS page in the admin (Scoring & results, per connection); the app reports the session and the LMS decides. The page now says where to set it.
+
+**Incremental — 2026-10-29:** documented **Mark Course Complete** (`Components/LMS/mark-course-complete.md`, per-page) — new `EdXR_MarkCourseCompleteNode` (`Flow/Actions/LMS/Mark Course Complete`): records the course as complete (optional pass/fail and score) for an LMS launch, without ending it; the page also explains the course's new "When is this course finished?" setting. The Components overview's LMS row names it. Exit Course (`Course/exit-course.md`) is unchanged for creators (it now also tells the course's end rule that the course ended through it). The minimum-app-version line is a placeholder to fill in at release. The Last scan date above is unchanged.
+
 **Incremental — 2026-10-16:** documented **Send xAPI Statement** (`Components/LMS/send-xapi-statement.md`, per-page) — new `EdXR_SendXapiStatementNode` (`Flow/Actions/LMS/Send xAPI Statement`), reports an answer, choice or score to the LMS's learning record store. New `Components/LMS/` subfolder (`_category_.json` position 31, overview-less) and a row in the Components overview. The minimum-app-version line on the page is a placeholder to fill in at release. The Last scan date above is unchanged: the menu-path audit was not re-run.
 
 **Incremental — 2026-07-21:** re-ran the menu-path audit (baseline = 2026-06-25 audit commit `d6a83688a`) — **one new path, Go To Step, already documented; zero removed; no gaps.** Refreshed 4 existing pages for behavior fixes shipped since the audit:
@@ -72,7 +80,7 @@ This file lives at `Documentation/PROGRESS.md` and **does not ship to edxr-docs*
 | **Components / XR** | 1 / 1 | per-page | ✅ Complete |
 | **Components / AR** | 3 / 3 | per-page | ✅ Complete (2026-06-25) — new subfolder. Enable AR, Disable AR, Is AR On (viewer camera-passthrough mode toggle/query). |
 | **Components / Analytics** | 2 / 2 | per-page | ✅ Complete |
-| **Components / LMS** | 1 / 1 | per-page | ✅ Complete (2026-10-16) — new subfolder. Send xAPI Statement. App-version line to fill in at release. |
+| **Components / LMS** | 2 / 2 | per-page | ✅ Complete (2026-10-29) — Send Learning Record (2026-10-16), Mark Course Complete (2026-10-29). App-version lines to fill in at release. |
 | **Components / Interactables (in menu)** | 5 / 5 | per-page | ✅ Complete (docs category: `Interactables/`) |
 | **Networking / Net Actions** | 8 / 8 | per-page | ✅ Complete — top-level `Networking/` category for Net-only actions/queries (Net Avatar lives in Player). |
 | **Input** | 10 / 10 | per-page | ✅ Complete — incl. Mobile Joystick / Mobile Joystick Active / Mobile Joystick Button (2026-06-25; predate the May audit but were missed by it). |

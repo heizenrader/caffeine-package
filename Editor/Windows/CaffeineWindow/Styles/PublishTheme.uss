@@ -497,15 +497,6 @@
     flex-shrink: 0;
 }
 
-/* The red wrench sits in the card's top-right corner on the vertical
-   layout instead of trailing the badge. */
-.pub-card--platform .pub-platform-card__fix {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    margin-left: 0;
-}
-
 /* Dense variant — applied to the platform card row by Platforms.cs when
    the row narrows past its breakpoint (window at or near minimum size).
    Cards tighten and drop the status line so more still fit per row. */
@@ -603,25 +594,39 @@
     border-color: var(--pub-danger);
 }
 
-/* Red wrench affordance shown on broken platform cards (replaces the old
-   standalone fix button; same FixPlatformAsync behavior). */
-.pub-card__fix {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    margin-left: 6px;
-    padding: 0;
-    border-width: 0;
-    border-radius: 4px;
-    background-color: rgba(0, 0, 0, 0);
-    background-image: resource('EditorAssets/Icons/fix-builder-icon');
-    -unity-background-image-tint-color: rgb(255, 0, 0);
-    background-size: contain;
-    display: none;
+.pub-card.is-broken .pub-card__status {
+    color: var(--pub-danger);
 }
 
-.pub-card__fix:hover {
-    background-color: var(--pub-card-hover);
+/* Repairing — the builder project is being relinked or rebuilt. The card is
+   inert (no hover) and its border pulses: CardToggle flips
+   .is-repairing--pulse on a timer and the transition fades between the two
+   colours. It stays at full strength while the rest of the panel is
+   disabled for the builder creation, so the card being repaired stands out. */
+.pub-card.is-repairing {
+    border-color: var(--pub-accent);
+    transition-property: border-color;
+    transition-duration: 0.6s;
+}
+
+.pub-card.is-repairing--pulse {
+    border-color: var(--pub-border);
+}
+
+.pub-card.is-repairing:hover {
+    background-color: var(--pub-card);
+}
+
+.pub-card.is-repairing:disabled {
+    opacity: 1;
+}
+
+.pub-card.is-repairing .pub-card__status {
+    color: var(--pub-accent);
+}
+
+.pub-card.is-repairing .pub-card__badge {
+    border-color: var(--pub-accent);
 }
 
 /* ---------------- Notes card ---------------- */

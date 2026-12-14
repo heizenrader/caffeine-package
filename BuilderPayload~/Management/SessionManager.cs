@@ -13,6 +13,7 @@ namespace Caffeine.Editor.Build.Session
         public static readonly string Package_Scene_Path = "PackageScenePath";
         public static readonly string Node_Path = "NodePath";
         public static readonly string JWT_Path = "JWTPath";
+        public static readonly string Publish_Id = "PublishId";
         public static readonly string Bypass_Upload = "BypassUpload";
         public static readonly string Attempting_Build = "AttemptingBuild";
         public static readonly string Assembly_Upload_Only = "UploadAssemblyOnly";
@@ -249,6 +250,23 @@ namespace Caffeine.Editor.Build.Session
             {
                 if (IsMainThread()) { SessionState.SetString(SessionKeys.Node_Path, value); }
                 _nodePath = value;
+            }
+        }
+
+        private static string _publishId;
+
+        /// <summary>One value per publish (-publishId); stamped on every upload of that publish.</summary>
+        public static string PublishId
+        {
+            get
+            {
+                if (IsMainThread()) { _publishId = SessionState.GetString(SessionKeys.Publish_Id, ""); }
+                return _publishId;
+            }
+            set
+            {
+                if (IsMainThread()) { SessionState.SetString(SessionKeys.Publish_Id, value); }
+                _publishId = value;
             }
         }
 

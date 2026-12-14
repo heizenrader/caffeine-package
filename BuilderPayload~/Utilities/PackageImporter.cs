@@ -87,30 +87,36 @@ namespace Caffeine.Editor.Build
 
             foreach (var path in scriptPaths)
             {
-                ImportAssetAtPathForNode(path);
+                var written = ImportAssetAtPathForNode(path);
+
+                // Review B-1: the Caffeine+ source map is in place before the import's
+                // Refresh compiles anything (CaffeinePlusSourceMap).
+                if (written != null && string.Equals(Path.GetFileName(written), CaffeinePlusSourceMap.AsmdefFileName, StringComparison.Ordinal))
+                    CaffeinePlusSourceMap.WriteBeside(written);
             }
         }
 
-        private static void ImportAssetAtPathForNode(string path)
+        // The project path the asset was written to, or null when it wasn't.
+        private static string ImportAssetAtPathForNode(string path)
         {
             var filePathName = new FileInfo(path);
-            if (!filePathName.Exists) return;
+            if (!filePathName.Exists) return null;
 
             var destinationPath = File.ReadAllText(filePathName.FullName).Trim();
-            if (destinationPath.StartsWith("Packages/")) return;
+            if (destinationPath.StartsWith("Packages/")) return null;
 
             var assetFilePath = filePathName.Directory?.FullName + "/asset";
             var assetFile = new FileInfo(assetFilePath);
-            if (!assetFile.Exists) return;
+            if (!assetFile.Exists) return null;
 
             var assetMetaPath = filePathName.Directory?.FullName + "/asset.meta";
             var assetMetaFile = new FileInfo(assetMetaPath);
             var metaFileDestination = destinationPath + ".meta";
 
-            ImportAssetToPath(assetFile, assetMetaFile, destinationPath, metaFileDestination);
+            return ImportAssetToPath(assetFile, assetMetaFile, destinationPath, metaFileDestination);
         }
 
-        private static void ImportAssetToPath(FileInfo asset, FileInfo assetMeta, string destinationPath, string metaDestination)
+        private static string ImportAssetToPath(FileInfo asset, FileInfo assetMeta, string destinationPath, string metaDestination)
         {
             var invalidPathChars = Path.GetInvalidPathChars();
 
@@ -160,6 +166,7 @@ namespace Caffeine.Editor.Build
             // ImportAsset(ForceSynchronousImport) here bypassed that and
             // ran the importer for every asset on every re-import even
             // when the content was byte-identical.
+            return destinationPath;
         }
 
     }

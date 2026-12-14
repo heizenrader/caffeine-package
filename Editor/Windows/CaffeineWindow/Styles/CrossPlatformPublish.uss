@@ -145,7 +145,8 @@
 }
 
 /* Per-platform cancel: an X badge straddling the cell's top-right corner,
-   shown only while the platform can still be stopped. */
+   shown only while the platform can still be stopped. Currently switched off
+   (PublishPlatformCell.PerPlatformCancelEnabled); styles kept for its return. */
 .platform-cell__cancel {
     position: absolute;
     top: -7px;
@@ -229,6 +230,120 @@
 
 .cpp-body--compact .state-glyph {
     display: none;
+}
+
+/* Compact-rail status. With the status line and glyph gone, the cell itself
+   carries the state (classes set by PublishPlatformCell.RenderCell):
+   working   — a soft band of light sweeps across the cell (moved from C#,
+               since USS has no keyframes);
+   succeeded — icon turns green, and a green ✓ badge follows the name;
+   stopped   — failed or cancelled: icon turns red, and a red ! badge
+               follows the name. A publish has no "needs your input" state,
+               so there is no warning colour.
+   The name text keeps its normal colour. The full rail ignores all of this.
+   The icons are white, so the background tint colours them directly. */
+
+/* Clip layer filling the cell inside its border; the band moves inside it.
+   Hidden unless compact AND working, which is also what the C# tick checks
+   before moving anything. First child of the cell, so it draws beneath the
+   icon and name. */
+.platform-cell__activity {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.cpp-body--compact .platform-cell--working .platform-cell__activity {
+    display: flex;
+}
+
+/* Width and the bell-shaped alpha texture come from C#; this tint is the
+   band's colour and peak strength. Keep it faint. */
+.platform-cell__sheen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-size: 100% 100%;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.10);
+}
+
+.cpp-body--compact .platform-cell--succeeded .platform-cell__icon {
+    -unity-background-image-tint-color: var(--cpp-success);
+}
+
+.cpp-body--compact .platform-cell--stopped .platform-cell__icon {
+    -unity-background-image-tint-color: var(--cpp-danger);
+}
+
+/* Settled-state badge: a small filled circle after the name, white glyph
+   (✓ or !, set by RenderCell). Never shown in the full rail, and in the
+   compact rail only once the platform has succeeded or stopped. */
+.platform-cell__badge {
+    display: none;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-left: 6px;
+    border-radius: 7px;
+    align-items: center;
+    justify-content: center;
+}
+
+.cpp-body--compact .platform-cell--succeeded .platform-cell__badge {
+    display: flex;
+    background-color: var(--cpp-success);
+}
+
+.cpp-body--compact .platform-cell--stopped .platform-cell__badge {
+    display: flex;
+    background-color: var(--cpp-danger);
+}
+
+.platform-cell__badge-label {
+    color: rgb(255, 255, 255);
+    font-size: 9px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+/* The failure "!" is drawn, not typed: a rounded 2px bar over a 2px dot,
+   8px tall in all, centred in the 14px circle. The font's "!" at badge size
+   rendered as a thin, off-centre sliver beside the much heavier ✓. Shown only
+   on a stopped cell; the label stays empty there. */
+.platform-cell__badge-bang {
+    display: none;
+    align-items: center;
+}
+
+.cpp-body--compact .platform-cell--stopped .platform-cell__badge-bang {
+    display: flex;
+}
+
+.cpp-body--compact .platform-cell--stopped .platform-cell__badge-label {
+    display: none;
+}
+
+.platform-cell__badge-bang-bar {
+    width: 2px;
+    height: 5px;
+    border-radius: 1px;
+    background-color: rgb(255, 255, 255);
+}
+
+.platform-cell__badge-bang-dot {
+    width: 2px;
+    height: 2px;
+    margin-top: 1px;
+    border-radius: 1px;
+    background-color: rgb(255, 255, 255);
 }
 
 /* ---------------- Detail panel ---------------- */
@@ -495,6 +610,7 @@
     flex-shrink: 0;
     margin-right: 8px;
     background-size: contain;
+    -unity-background-image-tint-color: var(--cpp-text-dim);
 }
 
 /* Shrinks and clips inside its tile: at the window's minimum width an

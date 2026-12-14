@@ -121,7 +121,7 @@ namespace Microsoft.MixedReality.GraphicsTools.Editor
 
             var sv = SceneView.lastActiveSceneView;
             sv.rootVisualElement.Add(_toolRootElement);
-            sv.rootVisualElement.Bind(MeasureToolSettings.GetSerializedSettings());
+            MeasureToolSettings.BindSettings(_toolRootElement);
             sv.rootVisualElement.style.flexDirection = FlexDirection.ColumnReverse;
 
             measureTool.SelectedObjects = new List<GameObject>();

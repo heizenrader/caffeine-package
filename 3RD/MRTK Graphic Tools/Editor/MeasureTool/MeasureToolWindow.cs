@@ -50,7 +50,7 @@ namespace Microsoft.MixedReality.GraphicsTools.Editor
             HelpBox helpBox = new HelpBox("Measurements of selected items will display while this window is open",HelpBoxMessageType.Info);
             root.Add(helpBox);
             root.Add(MeasureToolSettings.SettingsUI());
-            root.Bind(MeasureToolSettings.GetSerializedSettings());
+            MeasureToolSettings.BindSettings(root);
             OnSelectionChange();
             
         }
