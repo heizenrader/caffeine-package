@@ -21,8 +21,8 @@ permissions:
 
 env:
   PACKAGE_NAME: com.caffeine
-  # edxr-cli commit that has `edxr package check`. Bump it on purpose, together with publish.yml.
-  EDXR_CLI_REF: f7476a4b79cdace182b62deb89c0a7cd0c60d55b
+  # edxr-cli commit that has `edxr package check` and the /v1 package paths (#94). Bump it on purpose, together with publish.yml.
+  EDXR_CLI_REF: bd07cb968d458db8a1843318777bba328fe54b7a
 
 jobs:
   release-checks:
