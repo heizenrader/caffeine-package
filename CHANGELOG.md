@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.26-rc.2] - 12.11.2026
+
+### Fixed
+- **A new project's first open no longer recompiles over and over when its input handling is already set to Both.** Caffeine imported the TextMesh Pro essentials as each script reload began, before Unity had imported the project's assets and before Odin Inspector had added its scripting defines. Unity saved the project settings as that import started, so the defines were lost and the scripts compiled again, without end. Caffeine now imports the essentials once the editor has settled. Builder projects (batch mode) import them straight away, as before, and Unity's asset import workers no longer start a second import that fails. The EducationXR Hub sets input handling to Both when it creates a project with this version, so that first open no longer restarts Unity.
+
 ## [1.1.26-rc.1] - 12.10.2026
 
 ### New
