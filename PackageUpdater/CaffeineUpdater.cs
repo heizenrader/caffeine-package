@@ -586,16 +586,12 @@ public class CaffeineUpdater : IPackageManagerExtension
             {
                 case StatusCode.Success:
                 {
-                    bool foundCaffeine = false;
-
                     foreach (var package in _listRequest.Result)
                     {
                         // Exactly Caffeine: com.caffeine.mcp / com.caffeine.ai-harness
                         // have versions of their own.
                         if (package.name.ToLower() != "com.caffeine")
                             continue;
-
-                        foundCaffeine = true;
 
                         string currentVersion = package.version;
                         var compatibleVersions = package.versions.compatible;

@@ -121,11 +121,6 @@ namespace Caffeine.Editor.Management.Processes
                         SessionManager.UploadAssemblyOnly = true;
                     }
 
-                    if (arg.StartsWith("-multiProcessBuild"))
-                    {
-                        SessionManager.MultiProcessBuild = true;
-                    }
-
                     if (arg.StartsWith("-parallelImport"))
                     {
                         SessionManager.ParallelImport = true;
@@ -160,17 +155,20 @@ namespace Caffeine.Editor.Management.Processes
                     SessionManager.IsVisionOS = true;
                 }
                 
-                if (SessionManager.MultiProcessBuild)
+                // Bundles are always built in one process. With multi-process building Unity prepares each scene
+                // in its import workers, where the build's own changes to the scene (FlowPublishPorts) never reach
+                // the bundle. Older Caffeine versions could turn it on, and Unity keeps it for the project.
+                try
                 {
-                    try
+                    if (EditorBuildSettings.UseParallelAssetBundleBuilding)
                     {
-                        EditorBuildSettings.UseParallelAssetBundleBuilding = true;
-                        Debug.Log("[BUILDER] Multi-Process AssetBundle Building Enabled");
+                        EditorBuildSettings.UseParallelAssetBundleBuilding = false;
+                        Debug.Log("[BUILDER] Multi-Process AssetBundle Building Turned Off");
                     }
-                    catch (Exception e)
-                    {
-                        Debug.Log("[BUILDER] Failed to enable multi-process build: " + e.Message);
-                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.Log("[BUILDER] Failed to turn off multi-process build: " + e.Message);
                 }
 
                 if (SessionManager.ParallelImport)

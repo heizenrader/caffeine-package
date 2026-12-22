@@ -16,7 +16,7 @@ Appears in the Add Node menu under `Flow/Actions/Interactables/Start Interaction
 
 | Port | Type | Description |
 |---|---|---|
-| target     | GameObject       | The GameObject hosting an interactable. Either an `EdXRInteractable` or `EdXRTouchInteractable` component must be present — the node no-ops otherwise. |
+| target     | GameObject       | The GameObject to interact with. Every interactable on it starts the interaction, as when a hand grabs it: an object that is both an A-to-B target and a pickable gets both. Nothing happens if it has none. |
 | interactor | EdXRInteractor   | The interactor that should "grab" the target (typically a hand, controller, or pointer reference). |
 
 :::tip Pair with VR Player or Net Avatar to source the interactor

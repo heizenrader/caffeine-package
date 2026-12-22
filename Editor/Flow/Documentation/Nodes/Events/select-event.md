@@ -35,5 +35,6 @@ Use `OnSelectDown` for instant reactions (button presses, picking up an object).
 
 ## See also
 
+- [Hover Event](./hover-event) — the user points at it without selecting it
 - [Net Select Event](./net-select-event)
 - [Networking in Flow](/docs/Flow/flow-networking)

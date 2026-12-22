@@ -14,7 +14,7 @@ Every node in this category takes an `AudioSource` input (the target). Tables li
 :::
 
 :::tip Setting the clip / volume / pitch
-The codegen wrappers cover playback control. To change the clip, volume, or pitch, use [Set Component Property](/docs/Flow/Nodes/Utilities/set-component-property) — wire the AudioSource as the component, name the property (`clip`, `volume`, `pitch`), and the typed input.
+To change the clip, use [Set Audio Clip](./set-audio-clip). To change the volume or pitch, use [Set Component Property](/docs/Flow/Nodes/Utilities/set-component-property) — wire the AudioSource as the component, name the property (`volume`, `pitch`), and the typed input.
 :::
 
 ## Operations
@@ -31,5 +31,6 @@ The codegen wrappers cover playback control. To change the clip, volume, or pitc
 
 ## See also
 
-- [Set Component Property](/docs/Flow/Nodes/Utilities/set-component-property) — set `clip`, `volume`, `pitch`, etc.
+- [Set Audio Clip](./set-audio-clip) — choose the clip from your graph
+- [Set Component Property](/docs/Flow/Nodes/Utilities/set-component-property) — set `volume`, `pitch`, etc.
 - [Voice nodes](/docs/Flow/Nodes/Voice/overview) — Caffeine's higher-level TTS / dictation system

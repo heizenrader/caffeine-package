@@ -25,7 +25,7 @@ A-to-B Interaction End nodes are created from the inspector of a course step's A
 | Flow | Flow | Kicks when the bound A-to-B interaction ends. |
 
 :::tip Pair with Reset A to B
-A typical "didn't get it right, try again" flow: A-to-B Interaction End → check success criteria → on failure, kick [Reset A to B](/docs/Flow/Nodes/Course/a-to-b-reset) to put the object back.
+A typical "didn't get it right, try again" flow: A-to-B Interaction End → check success criteria → on failure, kick [Reset A to B](/docs/Flow/Nodes/Course/a-to-b-reset) to re-arm it, then move the object back to its start (Reset A to B doesn't move it).
 :::
 
 ## See also

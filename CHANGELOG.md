@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.26-rc.3] - 12.22.2026
+
+### New
+- **Custom analytics without leaving Unity:** Caffeine > Windows > Custom Analytics lists the open course's topics and analytics, and adds, edits, deletes and searches them. The Analytic nodes' menus update right away.
+- **Work with every material on an object:** Get Materials, Material List, For Each Material, Get Material Item and Count Material Items.
+- **Control a Timeline from Flow:** play, pause, resume, stop, jump to a time, change the speed and read where it is, plus an On Timeline Finished event.
+- **Hover Event:** react when the learner points at an object, before they select it.
+- **On Side Menu Opened and On Side Menu Closed:** react when the learner, or the course, opens or closes the side menu.
+- **Sphere Cast, Capsule Cast and Is In Layer Mask:** check for ground and walls, and tell surfaces apart. Physics Raycast can now be limited to some layers too; existing graphs work as before.
+- **Set Audio Clip:** choose the clip an Audio Source plays from a graph.
+- **Set Score and Set Pass or Fail:** set a course's LMS result while it runs. Mark Course Complete finishes with the latest of each, and has a Result menu that shows only the boxes your choice needs. For organizations with the LMS on.
+- **Copy Object Properties can copy only some properties:** choose which ones in its Copy menu.
+
+The new nodes run in the EducationXR apps from the version that includes this Caffeine release.
+
+### Changed
+- **Caffeine+ packages exactly the scripts it compiled and checked.** Editor scripts that go with the course's own scripts, such as a custom node's editor, now travel with it.
+- **Builder Settings no longer offers Multi-Process Build.** Courses always build in one process.
+
+### Improved
+- **Flow graphs run faster.** Reading a value from another node, and starting a node, take less time in every graph. Courses need no change.
+- **Courses with large Flow graphs publish smaller.** Unconnected ports are left out of the published course and come back when it loads. Your scene keeps them all.
+
+### Fixed
+- **Start Interaction and End Interaction work on every interactable on the object,** as a learner's hand does. They used to stop at the first one.
+- **Platforms that upload at the same time keep each other's allowed folders.**
+
+## [1.1.26-rc.2] - 12.11.2026
+
+### Fixed
+- **A new project's first open no longer recompiles over and over when its input handling is already set to Both.** Caffeine imported the TextMesh Pro essentials as each script reload began, before Unity had imported the project's assets and before Odin Inspector had added its scripting defines. Unity saved the project settings as that import started, so the defines were lost and the scripts compiled again, without end. Caffeine now imports the essentials once the editor has settled. Builder projects (batch mode) import them straight away, as before, and Unity's asset import workers no longer start a second import that fails. The EducationXR Hub sets input handling to Both when it creates a project with this version, so that first open no longer restarts Unity.
+
 ## [1.1.26-rc.1] - 12.10.2026
 
 ### New

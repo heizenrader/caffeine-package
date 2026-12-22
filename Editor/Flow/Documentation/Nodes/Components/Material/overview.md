@@ -12,6 +12,9 @@ Material nodes read and write Material assignments on Renderers and individual M
 | Node | Description |
 |---|---|
 | [Get Material](./get-material)              | Read a Material from a Renderer's material slot. |
+| [Get Materials](./get-materials)            | Read every Material on a Renderer, and how many there are. |
+| [Get Material Item](./get-material-item)    | Read one Material from a list. |
+| [Count Material Items](./count-material-items) | How many Materials are in a list. |
 | [Set Material](./set-material)              | Replace a Renderer's Material at a slot. |
 | [Get Material Property](./get-material-property) | Read a typed Material property (Color / Float / Texture / Vector / Matrix). |
 | [Set Material Property](./set-material-property) | Write a typed Material property. |
@@ -25,5 +28,7 @@ Reading or writing a Material via `Renderer.materials` instances the material at
 
 ## See also
 
+- [For Each Material](/docs/Flow/Nodes/Logic/for-each-material) — do something with every material in a list
+- [Material List](/docs/Flow/Nodes/Variables/material-list) — a list you fill yourself
 - [Renderer actions](/docs/Flow/Nodes/Components/overview) — for shape-level enable/disable, etc.
 - [Color nodes](/docs/Flow/Nodes/Math/Color/overview)
