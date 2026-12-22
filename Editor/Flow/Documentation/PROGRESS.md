@@ -8,6 +8,10 @@ This file lives at `Documentation/PROGRESS.md` and **does not ship to edxr-docs*
 **Total source nodes:** ~499 unique creator-facing menu paths (`[CreateNodeMenu("Flow/...")]` with non-empty path)
 **Last bulk-author session:** 2026-05-08 — **completed all categories**. Final push added 10 component codegen overviews (Animator ~85, AudioSource 7, Camera 26, Collider 2, Light 3, ParticleSystem 20, Renderer 1, Rigidbody 32, Transform 31, VideoPlayer 5) + 3 misc Lists nodes. ~190 nodes covered in this final push, ~210+ docs total this session.
 
+**Incremental, 2026-12-17:** documented 18 new nodes, per-page: **materials** (`Components/Material/` get-materials, get-material-item, count-material-items; `Variables/material-list.md`; `Logic/for-each-material.md`), **Timeline** (new `Components/Timeline/` subfolder, position 26.5: overview + 7 pages; `Events/on-timeline-finished.md`), **casts and layers** (`Components/Physics/` sphere-cast, capsule-cast; `Logic/is-in-layer-mask.md`; physics-raycast gained its `layerMask` field), `Components/AudioSource/set-audio-clip.md` and `Events/hover-event.md`. On Step Loaded now says what happens to it in a prefab, and the Analytic page names the Custom Analytics window. These nodes only run in app versions that include them: add the minimum-app-version line to their pages at release. Overviews updated: Components, Material, AudioSource, Logic, Variables, Events. The Last scan date above is unchanged.
+
+**Incremental, 2026-12-16:** documented **Set Score** (`Components/LMS/set-score.md`) and **Set Pass or Fail** (`Components/LMS/set-pass-or-fail.md`), per-page: new `EdXR_SetScoreNode` (`Flow/Actions/LMS/Set Score`) and `EdXR_SetPassOrFailNode` (`Flow/Actions/LMS/Set Pass or Fail`), which send the latest score and pass/fail to the LMS while the course runs. Both are offered only when the organization has the LMS on. **Mark Course Complete** moved back in the add menu to `Flow/Actions/LMS/Mark Course Complete`, and has a Result menu (Complete only, with pass/fail, with score, with both): what is set on the node wins, and the rest is the latest of both; its page says so. All three pages hold the table behind the nodes' info icon, **What each LMS gets**: its words are in `LmsDelivery.cs`, and a test keeps the pages the same. The minimum-app-version lines are placeholders to fill in at release.
+
 **Incremental, 2026-11-18:** the two LMS nodes' bodies redone (owner-approved design): no checkboxes, every port showing where its row applies, menus for Pass/fail and Success, blank boxes that say what blank means, a summary line and problems written in the node. The fields now match the node (owner: done clean, no migration): Mark Course Complete has passFail and an optional score, Send Learning Record has succeeded and a blank Answer given for not sent, with no send switches; both pages gained a "Fields" table and a note for courses made before. The console warnings use the node's new labels. **Mark Course Complete** moved in the add menu to `Flow/Actions/Mark Course Complete` (beside Exit Course); its page stays under `Components/LMS/`. **Send Learning Record** is offered in the add menu and node search only when the organization has the LMS on.
 
 **Incremental — 2026-11-05:** renamed **Send xAPI Statement** to **Send Learning Record** (owner, before any course used it): class `EdXR_SendLearningRecordNode`, menu `Flow/Actions/LMS/Send Learning Record`, page `Components/LMS/send-learning-record.md`. The node says what happened; the server picks the format (xAPI today). The custom verb is marked xAPI only.
@@ -47,7 +51,7 @@ This file lives at `Documentation/PROGRESS.md` and **does not ship to edxr-docs*
 | Category | Done / Total | Pattern | Notes |
 |---|---|---|---|
 | **Voice** | 4 / 4 | per-page | ✅ Complete |
-| **Logic** | 15 / 15 | per-page | ✅ Complete (incl. IsPlatform folded in from `Conditions/`, Is Experience Paused, For Each Component) |
+| **Logic** | 17 / 17 | per-page | ✅ Complete (incl. IsPlatform folded in from `Conditions/`, Is Experience Paused, For Each Component; For Each Material and Is In Layer Mask 2026-12-17) |
 | **Math / Mathf** | 48 / 48 | compact | ✅ Complete |
 | **Math / Vector3** | 21 / 21 | compact (split) | ✅ Complete |
 | **Math / Vector2** | 14 / 14 | compact (split) | ✅ Complete |
@@ -55,15 +59,15 @@ This file lives at `Documentation/PROGRESS.md` and **does not ship to edxr-docs*
 | **Math / Color** | 4 / 4 | compact | ✅ Complete |
 | **Math / Quaternion** | 15 / 15 | compact (split) | ✅ Complete (1 property + 14 operations) |
 | **Math (hand-coded operators)** | 8 / 8 | mixed | ✅ Complete (`Math/Operators/` — overview + per-page Math Operator + per-page Sample Curve, others as compact rows) |
-| **Variables** | 15 / 15 | per-page | ✅ Complete — incl. Component List (2026-06-25). Net flavors of Global / Graph Variable are popup-selected at drag-time and live on the parent page, not as separate files |
-| **Events** | 23 / 23 | per-page | ✅ Complete (lifecycle + interaction + Net + Course events). Save System events documented under SaveSystem. |
+| **Variables** | 16 / 16 | per-page | ✅ Complete — incl. Component List (2026-06-25) and Material List (2026-12-17). Net flavors of Global / Graph Variable are popup-selected at drag-time and live on the parent page, not as separate files |
+| **Events** | 25 / 25 | per-page | ✅ Complete (lifecycle + interaction + Net + Course events; Hover Event and On Timeline Finished 2026-12-17). Save System events documented under SaveSystem. |
 | **Flow (graph-to-graph)** | 6 / 6 | per-page | ✅ Complete (raise/listen pairs for no-payload, GameObject, typed-variable). |
 | **Course actions** | 5 / 5 | per-page | ✅ Complete |
 | **Components / General** | 20 / ~21 | per-page | ✅ Effectively complete — utilities (DebugLog, Delay, FormatString, Cast, Create Vector2/3, Cursor Settings, Get Axis, Unity Event) + Property accessors (Get/Set Property, Get/Set GameObject Property, Get/Set Component Property, Get Variable Property) + Lerp/Move (Rotate, Translate, GameObject Lerp, Transform Lerp). Skipped: Get Transform (empty `[CreateNodeMenu]`). |
-| **Components / Material** | 7 / 7 | per-page | ✅ Complete |
+| **Components / Material** | 10 / 10 | per-page | ✅ Complete — Get Materials, Get Material Item, Count Material Items added 2026-12-17. |
 | **Components / String** | 4 / 4 | per-page | ✅ Complete |
 | **Components / Animator** | 87 / 87 | mixed | ✅ Complete — 86 codegen ops in compact overview (Playback, Parameters, IK, Layers, Recording, Match target, Misc) + hand-coded `SetLookAtPosition Full`. |
-| **Components / AudioSource** | 7 / 7 | compact | ✅ Complete — Play / Pause / Stop / UnPause / PlayDelayed + 2 spatializer setters. |
+| **Components / AudioSource** | 8 / 8 | mixed | ✅ Complete — Play / Pause / Stop / UnPause / PlayDelayed + 2 spatializer setters, and the hand-coded Set Audio Clip (2026-12-17). |
 | **Components / Camera** | 28 / 28 | mixed | ✅ Complete — 26 codegen ops in compact overview (coordinate conversions, render control, resets, stereo / gate-fit, command buffers) + 2 hand-coded (`2D Camera Lerp`, `Camera Rotation`). |
 | **Components / Collider** | 5 / 5 | mixed | ✅ Complete — compact `ClosestPoint` / `ClosestPointOnBounds` + per-page Get / Set Collider Property + Is Collider Type (2026-06-25). |
 | **Components / Light** | 3 / 3 | compact | ✅ Complete — `Reset`, `RemoveAllCommandBuffers`, `RemoveCommandBuffers`. |
@@ -75,12 +79,13 @@ This file lives at `Documentation/PROGRESS.md` and **does not ship to edxr-docs*
 | **Components / GameObject** | 19 / 19 | per-page | ✅ Complete — Add Component, Get Component, Get Children, Is Null, Set Active, Destroy, Instantiate, Get/Set Parent, Get/Set/Compare/Remove Tag, Get Screen Position, GameObject from Component, Add/Get/Count/Remove GameObject Item (and Index variant). Get String Item moved to `Components/Lists/`. |
 | **Components / Component** | 6 / 6 | per-page | ✅ Complete (2026-06-25) — new subfolder. Get Components, Get Component Item, Count Component Items, Add / Remove Component Item, Remove Component Item (Index). Pairs with For Each Component (Logic) + Component List (Variables). |
 | **Components / Lists** | 3 / 3 | per-page | ✅ Complete — Get String Item, Get SnapshotFile Item, Count SnapshotFile Items. (Source-menu paths are split across `Flow/Actions/GameObject/`, `Flow/Actions/List/`, `Flow/Actions/SnapshotFile/`; consolidated under docs `Components/Lists/`.) |
-| **Components / Physics** | 1 / 1 | per-page | ✅ Complete |
+| **Components / Physics** | 3 / 3 | per-page | ✅ Complete — Sphere Cast and Capsule Cast added 2026-12-17, with a layer mask on all three. |
+| **Components / Timeline** | 7 / 7 | per-page | ✅ Complete (2026-12-17) — new subfolder. Play, Pause, Resume, Stop, Set Time, Set Speed, Get Info. On Timeline Finished is under Events. |
 | **Components / Viewer** | 3 / 3 | per-page | ✅ Complete (Side Menu, Show UI Element, Hide UI Element; Camera nodes moved to `Components/Camera/`) |
 | **Components / XR** | 1 / 1 | per-page | ✅ Complete |
 | **Components / AR** | 3 / 3 | per-page | ✅ Complete (2026-06-25) — new subfolder. Enable AR, Disable AR, Is AR On (viewer camera-passthrough mode toggle/query). |
 | **Components / Analytics** | 2 / 2 | per-page | ✅ Complete |
-| **Components / LMS** | 2 / 2 | per-page | ✅ Complete (2026-10-29) — Send Learning Record (2026-10-16), Mark Course Complete (2026-10-29). App-version lines to fill in at release. |
+| **Components / LMS** | 4 / 4 | per-page | ✅ Complete (2026-12-16) — Send Learning Record (2026-10-16), Mark Course Complete (2026-10-29), Set Score and Set Pass or Fail (2026-12-16). App-version lines to fill in at release. |
 | **Components / Interactables (in menu)** | 5 / 5 | per-page | ✅ Complete (docs category: `Interactables/`) |
 | **Networking / Net Actions** | 8 / 8 | per-page | ✅ Complete — top-level `Networking/` category for Net-only actions/queries (Net Avatar lives in Player). |
 | **Input** | 10 / 10 | per-page | ✅ Complete — incl. Mobile Joystick / Mobile Joystick Active / Mobile Joystick Button (2026-06-25; predate the May audit but were missed by it). |

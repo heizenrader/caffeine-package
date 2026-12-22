@@ -16,7 +16,7 @@ Appears in the Add Node menu under `Flow/Actions/Interactables/End Interaction`.
 
 | Port | Type | Description |
 |---|---|---|
-| target     | GameObject     | The GameObject hosting the interactable. The node no-ops if the target lacks an interactable component. |
+| target     | GameObject     | The GameObject to release. Every interactable on it ends the interaction, as when a hand lets go. Nothing happens if it has none. |
 | interactor | EdXRInteractor | The interactor that should release the target. |
 
 :::tip End vs Be Free

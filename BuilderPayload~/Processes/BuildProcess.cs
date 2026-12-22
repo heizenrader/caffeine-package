@@ -236,6 +236,8 @@ namespace Caffeine.Editor.Management.Processes
                     finally
                     {
                         StatusWriter.EmitShaderComplete();
+                        // The Flow ports the build left out of the scene (FlowPublishPorts), one line per scene.
+                        foreach (var line in Caffeine.Flow.FlowPublishPorts.TakeLines()) LogImmediate(line);
                     }
 
                     // Web also gets a phone build (ASTC textures) of the same course,
@@ -405,6 +407,7 @@ namespace Caffeine.Editor.Management.Processes
                 finally
                 {
                     StatusWriter.EmitShaderComplete();
+                    foreach (var line in Caffeine.Flow.FlowPublishPorts.TakeLines()) LogImmediate(line);
                     foreach (var line in PhoneTexturePass.End(phoneTextures)) LogImmediate(line);
                 }
 

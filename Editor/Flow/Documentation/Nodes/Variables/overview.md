@@ -57,6 +57,7 @@ How Net flavors are created depends on the scope:
 | [Graph GameObject Variable](./graph-gameobject-variable)| GameObject variable scoped to the current graph. |
 | [GameObject List](./gameobject-list)                    | A list of GameObjects, mutable at runtime. |
 | [Component List](./component-list)                      | A list of components, mutable at runtime. |
+| [Material List](./material-list)                        | A list of materials, mutable at runtime. |
 | [Random](./random)                                      | Random Float between two bounds. |
 
 ## See also
