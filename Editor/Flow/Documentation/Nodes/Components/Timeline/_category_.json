@@ -1,0 +1,9 @@
+{
+  "label": "Timeline",
+  "position": 26.5,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "description": "Timeline nodes — play, pause, resume and stop a Timeline, jump to a moment, change its speed, and read where it is."
+  }
+}

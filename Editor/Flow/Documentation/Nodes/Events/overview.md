@@ -38,8 +38,15 @@ Scene-driven interaction events.
 | Node | Description | Net |
 |---|---|---|
 | [Select Event](./select-event)         | Fires when the GameObject's collider is selected. | [Net version](./net-select-event) |
+| [Hover Event](./hover-event)           | Fires when the user points at the GameObject's collider, without selecting it. | — |
 | [Trigger Event](./trigger-event)       | Fires on collider trigger enter / stay / exit. | [Net version](./net-trigger-event) |
 | [Collision Event](./collision-event)   | Fires on physical collisions. | — |
+
+## Timeline
+
+| Node | Description |
+|---|---|
+| [On Timeline Finished](./on-timeline-finished) | Fires when a Timeline plays to its end. |
 
 ## Networking lifecycle
 
@@ -61,6 +68,15 @@ Step-driven events. Most are created from the course-step inspector (drag-from-s
 | [Course Click Interaction](./course-click-interaction)            | Fires when a step's click interaction triggers. |
 | [Course Hold Interaction](./course-hold-interaction)              | Fires on hold-start / hold / hold-end of a step's hold interaction. |
 | [Course Trigger Interaction](./course-trigger-interaction)        | Fires on trigger enter / stay / exit of a step's trigger interaction. |
+
+## Viewer
+
+Events from the viewer's own interface.
+
+| Node | Description |
+|---|---|
+| [On Side Menu Opened](./on-side-menu-opened) | The side menu opens (learner or Side Menu node). 2D viewers only. |
+| [On Side Menu Closed](./on-side-menu-closed) | The side menu closes (learner or Side Menu node). 2D viewers only. |
 
 ## Save System
 

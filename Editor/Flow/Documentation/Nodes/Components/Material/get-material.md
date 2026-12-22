@@ -28,5 +28,6 @@ To prevent leaking instanced materials into the saved scene, this node only reso
 
 ## See also
 
+- [Get Materials](./get-materials) — every material on the Renderer at once
 - [Set Material](./set-material)
 - [Get Material Property](./get-material-property)

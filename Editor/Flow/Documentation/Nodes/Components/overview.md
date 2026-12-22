@@ -58,11 +58,12 @@ Variable (pure-data) nodes have none of the above — no Flow input, no `exit`. 
 | [Collider](./Collider/overview)             | Closest-point queries; get/set shape properties (size, radius, center, trigger…); test collider type. |
 | [GameObject](/docs/category/gameobject) | Add / get component, get children, set active, instantiate, destroy, parenting, tag queries, null check. Mix of Actions and Variable queries. |
 | [Light](./Light/overview)                   | Set intensity, color, range, enable/disable. |
-| [Material](./Material/overview)             | Get/set material, set color, set property, enable/disable shader keyword. |
+| [Material](./Material/overview)             | Get/set material, read every material on an object, set color, set property, enable/disable shader keyword. |
 | [ParticleSystem](./ParticleSystem/overview) | Play, stop, emit. |
-| [Physics](./Physics/physics-raycast)        | Scene-physics queries (Raycast). Unity static API rather than a component, but lives here for proximity. |
+| [Physics](./Physics/physics-raycast)        | Scene-physics queries (Raycast, Sphere Cast, Capsule Cast). Unity static API rather than a component, but lives here for proximity. |
 | [Renderer](./Renderer/overview)             | Set material, set color, enable/disable. |
 | [Rigidbody](./Rigidbody/overview)           | Add force, MovePosition, set velocity, sleep/wake. Plus point-velocity queries. |
+| [Timeline](./Timeline/overview)             | Play, pause, resume, stop, jump to a time, change speed, read the time. |
 | [Transform](./Transform/overview)           | Set position/rotation/scale, translate, rotate, look at. |
 | [VideoPlayer](./VideoPlayer/overview)       | Play, pause, set clip, seek. |
 
@@ -72,7 +73,7 @@ Variable (pure-data) nodes have none of the above — no Flow input, no `exit`. 
 |---|---|
 | [Analytics](/docs/category/analytics) | Emit analytic events from a Flow Graph. |
 | [AR](./AR/overview)                                | Turn the viewer's augmented-reality mode on/off and check whether it's active. |
-| [LMS](/docs/category/lms)             | Report what learners do in a course to the LMS's learning record store (Send Learning Record), and mark the course complete with its pass/fail and score (Mark Course Complete). |
+| [LMS](/docs/category/lms)             | Report what learners do in a course to the LMS's learning record store (Send Learning Record), send the score and whether the learner passed (Set Score, Set Pass or Fail), and finish the course with them (Mark Course Complete). |
 | [Viewer](/docs/category/viewer)       | Side-menu and viewer-shell control. |
 | [XR](/docs/category/xr)               | XR-rig and runtime hooks. |
 

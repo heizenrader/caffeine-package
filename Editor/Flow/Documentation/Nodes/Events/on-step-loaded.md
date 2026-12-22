@@ -29,6 +29,10 @@ Fires when a course step finishes loading. Use it to set up step-specific state 
 
 Pick the target step from the inspector dropdown — the binding is stored automatically on the node. Ignored when `anyStep` is `true`.
 
+:::warning In a prefab, use anyStep
+A prefab isn't tied to one course, so it can't hold a node set to one of its steps: that node is left out when the graph is saved in a prefab. With `anyStep` on, the node is kept, and it fires on every step that loads while the object is in the scene.
+:::
+
 :::tip Pair with Save System Load Event
 A common bootstrap pattern: On Step Loaded → read [Save System Value](/docs/Flow/Nodes/SaveSystem/save-system-value) for any saved progress on this step → restore the scene to that state.
 :::

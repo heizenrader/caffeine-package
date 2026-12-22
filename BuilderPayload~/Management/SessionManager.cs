@@ -26,7 +26,6 @@ namespace Caffeine.Editor.Build.Session
         public static readonly string Pipeline_Verified = "PassedPieplineVerification";
         public static readonly string URPPackage_Installed = "IsURPInstalled";
         public static readonly string HDRPPackage_Installed = "IsHDRPInstalled";
-        public static readonly string Multi_Process_Build = "MultiProcessBuild";
         public static readonly string Parallel_Import = "ParallelImport";
     }
     
@@ -54,7 +53,6 @@ namespace Caffeine.Editor.Build.Session
             _renderPipelinePass = SessionState.GetBool(SessionKeys.Pipeline_Verified, false);
             _urpPackageInstalled = SessionState.GetBool(SessionKeys.URPPackage_Installed, false);
             _hdrpPackageInstalled = SessionState.GetBool(SessionKeys.HDRPPackage_Installed, false);
-            _multiProcessBuild = SessionState.GetBool(SessionKeys.Multi_Process_Build, false);
             _parallelImport = SessionState.GetBool(SessionKeys.Parallel_Import, false);
         }
 
@@ -381,22 +379,6 @@ namespace Caffeine.Editor.Build.Session
             }
         }
         
-        private static bool _multiProcessBuild;
-
-        public static bool MultiProcessBuild
-        {
-            get
-            {
-                if (IsMainThread()) { _multiProcessBuild = SessionState.GetBool(SessionKeys.Multi_Process_Build, false); }
-                return _multiProcessBuild;
-            }
-            set
-            {
-                if (IsMainThread()) { SessionState.SetBool(SessionKeys.Multi_Process_Build, value); }
-                _multiProcessBuild = value;
-            }
-        }
-
         private static bool _parallelImport;
 
         public static bool ParallelImport

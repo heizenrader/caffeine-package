@@ -37,6 +37,10 @@ The active typed input matches the configured `analytic`'s expected type:
 Configure `topic` and `analytic` in the inspector — those resources define the metric names, descriptions, and value types. The Flow Graph's job is to fire the event at the right time with the right value.
 :::
 
+:::tip Create analytics without leaving Unity
+Open **Caffeine > Windows > Custom Analytics** to add, edit and delete the topics and analytics of the course you have open. They show up in this node's dropdowns right away.
+:::
+
 ## See also
 
 - [Get Analytic](./get-analytic) — read an analytic's name / description without firing
