@@ -344,7 +344,7 @@ namespace Caffeine.Editor.Management.Processes
         public static async Task<Asset> UploadAssetAsync(Asset asset, string filePath, Action<ITransfer, double> progress, CancellationToken cancel = default, bool endAtExit = false)
         {
             using var upload = TransferFactory.CreateUpload(asset.Id, asset.Name, filePath);
-            var course = UnityEngine.Object.FindObjectOfType<Caffeine.Runtime.Course.Course>();
+            var course = UnityEngine.Object.FindFirstObjectByType<Caffeine.Runtime.Course.Course>();
 
             upload.SetMetadata(new AssetMetaData
             {

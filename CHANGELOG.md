@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.26-rc.4] - 12.23.2026
+
+### New
+- **Hide Step Info Panel:** a new course setting that hides the viewer's Step Info Panel for the entire course. Provide custom UI to exit the course when you use it.
+- **Import a course through an agent without waiting at the editor:** Project Settings > EducationXR > AI Agents has "Import without asking me" under "Agents may import courses". It's on when you first allow importing. Assets that changed are replaced by the course's version, different assets of yours at the same path are kept, and the agent tells you what was replaced. Untick it to be asked as before.
+
+Hide Step Info Panel works in the EducationXR apps from the version that includes this Caffeine release.
+
 ## [1.1.26-rc.3] - 12.22.2026
 
 ### New
