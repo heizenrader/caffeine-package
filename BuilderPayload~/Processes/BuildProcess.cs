@@ -96,7 +96,7 @@ namespace Caffeine.Editor.Management.Processes
 
         private static void CheckForAndSetCustomAssetPipeline()
         {
-            var loadedCourse = Object.FindObjectOfType<Course>();
+            var loadedCourse = Object.FindFirstObjectByType<Course>();
             if (loadedCourse == null) { return; }
 
             LogImmediate("Setting RenderPipeline");
