@@ -37,8 +37,8 @@ concurrency:
 
 env:
   PACKAGE_NAME: com.caffeine
-  # edxr-cli commit that has `edxr package check`, the publish readback (R15), the /v1 package paths (#94) and the start-upload retry (#115). Bump it on purpose.
-  EDXR_CLI_REF: bd07cb968d458db8a1843318777bba328fe54b7a
+  # edxr-cli commit that has `edxr package check`, the publish readback (R15), the /v1 package paths (#94) and the start-upload retry (#115). It also has the production server check (#130). Bump it on purpose.
+  EDXR_CLI_REF: 92a99b3b4dd3b0709191940ded9f2df476f9b707
   # UPM CLI release, checksum-verified (the same pin as nightly.yml).
   UPM_CLI_VERSION: v9.35.0
   UPM_CLI_SHA256: 5b4e125f380f6e0432f96ed71c8be55ecd89dbe6bf544e009cd44acd50583396
