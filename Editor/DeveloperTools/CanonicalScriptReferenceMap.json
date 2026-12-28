@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-07T20:17:21Z",
+  "generatedAt": "2026-12-26T07:26:18Z",
   "entries": [
     {
       "typeName": "Caffeine.AIBotEditor",
@@ -24,6 +24,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "49f6407a52e6b254b8325d9a20959139",
       "dllFileID": -263262133,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Editor.Analytics.CustomAnalyticsWindow",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "ac1b671e70daef64482c9d3b8cb6bce1",
+      "dllFileID": -484869047,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -1403,6 +1411,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_CapsuleCastNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "e47b59df6a64fab49bef41df0703c48f",
+      "dllFileID": 1274645122,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_CastNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -1480,6 +1496,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "12e2414b8f919ec41b5715bdd091e440",
       "dllFileID": 1972126675,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_CountMaterialItemsNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "e71e300c69aace142a9db75d6753492e",
+      "dllFileID": 178571075,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -1683,6 +1707,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_GetMaterialItemNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "5cb4db6821f52e9449caf16bc7822ef8",
+      "dllFileID": -1827934729,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_GetMaterialNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -1696,6 +1728,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "848317730f5186540b2d9004ef50a1b1",
       "dllFileID": 1748408327,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_GetMaterialsNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "19d5d7df519f813428841412331dfbcd",
+      "dllFileID": -4050173,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -1744,6 +1784,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "77d8474c9ffe0474a81b2e746e5d3400",
       "dllFileID": -307662904,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_GetTimelineInfoNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "e565e388c2d33b54b98f07429fcf7583",
+      "dllFileID": 455069815,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -1872,6 +1920,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "dbc2f3b1e1df3df4e93a17db0dbda4fe",
       "dllFileID": -547331558,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_MarkCourseCompleteNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "2b23d92d54064cc6be92c32ccbab2a24",
+      "dllFileID": -1534716389,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -2451,11 +2507,35 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_PauseTimelineNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "d2692d807ed2ff24c97821abbb1936f6",
+      "dllFileID": 1802252225,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_PhysicsCastNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "928d46b11ef958c4787704fbc3c20f5e",
+      "dllFileID": -817959353,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_PhysicsRaycastNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
       "sourceGuid": "e25580e14a8b6bd4c96295adb223b540",
       "dllFileID": 1572664845,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_PlayTimelineNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "734e611f4b38f584aabc69f6932a44ef",
+      "dllFileID": -685317450,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -2624,6 +2704,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "52318af8ec6e63449bb8fc9803fc816f",
       "dllFileID": -1237146242,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_ResumeTimelineNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "7f0f60b44c64f484cb6531d6ad94d1bb",
+      "dllFileID": 233464751,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -2899,11 +2987,27 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SendLearningRecordNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "b1c9a0ad093c4771bf8e86af7c6c0bb2",
+      "dllFileID": 377965137,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetActiveNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
       "sourceGuid": "ab62a3965da6bc043a2ed36e8ae4955b",
       "dllFileID": -747919685,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetAudioClipNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "836d5ba0b367d8a49804e364e3cd7c21",
+      "dllFileID": 1404626369,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -2979,6 +3083,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetPassOrFailNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "2d9e0d9b0f6e4123a4b955f57c6280bb",
+      "dllFileID": 783380811,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetPropertyNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -2987,11 +3099,35 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetScoreNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "37c2f3bbd2f242a2a5410a580c9a1cf3",
+      "dllFileID": 1977485245,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetTagNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
       "sourceGuid": "b1dd325d5766a124eac42cf3e6491d5a",
       "dllFileID": 1030626375,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetTimelineSpeedNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "a0922bffaf0f3a549a1fa90f45b648cf",
+      "dllFileID": -740055208,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SetTimelineTimeNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "611669e8976ad0746840ac345ea0e9cf",
+      "dllFileID": 634828950,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -3011,11 +3147,27 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_SphereCastNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "b27b5fc253d285f4d803cff253e3379e",
+      "dllFileID": 1943033788,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_StartInteractionNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
       "sourceGuid": "909478e8399df424aaf105a150ffedd9",
       "dllFileID": 1679991939,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_StopTimelineNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "32726fde0eeb7f64d84cf1c8c842053c",
+      "dllFileID": -1849534290,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -3048,6 +3200,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "8aa42106a438f50468a93b3316194591",
       "dllFileID": -415200547,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Actions.EdXR_TimelineNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "5b0d2a2021a305b409828ba37c921f70",
+      "dllFileID": 1759807638,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -3755,6 +3915,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Actions.LmsDeliveryWindow",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "5ea58985167df43e38e47fb31a5454f3",
+      "dllFileID": 1158470350,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Conditions.EdXR_IsExperiencePausedNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -3883,6 +4051,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Events.EdXR_HoverEventNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "efda6ebe5429c2944aed823097c2a798",
+      "dllFileID": 647039481,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Events.EdXR_LateUpdateNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -3955,11 +4131,35 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Events.EdXR_OnSideMenuClosedNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "41b895c62e3e2b8439bc423c290ecaa8",
+      "dllFileID": 1595909723,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Events.EdXR_OnSideMenuOpenedNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "63fe4143ffeb50f468d048faef10762f",
+      "dllFileID": -1365561386,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Events.EdXR_OnStepLoadedEventNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
       "sourceGuid": "2ee3cca89e13854408c4e3e08673fcf5",
       "dllFileID": 1808754855,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Events.EdXR_OnTimelineFinishedNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "ea72f20b735409f47884b82d1a2f07c0",
+      "dllFileID": -111857686,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -3992,6 +4192,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "21c2a90db125d8a47b9592bb929ba566",
       "dllFileID": 1219674646,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Events.EdXR_SideMenuEventNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "46c71c9a94748234488cbfd2d4b45c56",
+      "dllFileID": 216146602,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -4147,6 +4355,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Logic.EdXR_ForEachMaterialNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "507b052d46136d941ba16fecfa082397",
+      "dllFileID": -200870931,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Logic.EdXR_ForLoopNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -4168,6 +4384,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "5082a8d6be87d1245927eb143a633344",
       "dllFileID": -158078143,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Nodes.Logic.EdXR_IsInLayerMaskNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "85e784194810afe47a532c1bee470e03",
+      "dllFileID": -1269101593,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -4691,6 +4915,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Nodes.Variables.EdXR_MaterialListNode",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "a28e1a6475aa5424a9fe6bff8e6d898d",
+      "dllFileID": 1695882609,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Nodes.Variables.EdXR_RandomNode",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -4763,6 +4995,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Scripts.EdXR_HoverEvent",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "43a4bf211e236d54fbf9346c2a349aab",
+      "dllFileID": 350680436,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.Flow.Scripts.EdXR_SelectEvent",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -4776,6 +5016,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "e36856a685dab57468e149067ebc816a",
       "dllFileID": -627032821,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Flow.Scripts.EdXR_TimelineFinishedEvent",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "9d4374fa2247e09449d04a8bd878cab9",
+      "dllFileID": -1215968950,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -4803,6 +5051,14 @@
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
+      "typeName": "Caffeine.Flow.Testing.FlowTestVRLabel",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "5872bfa4bddd7fa4a952886b8f6ded71",
+      "dllFileID": 669920938,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
       "typeName": "Caffeine.KVSWindow",
       "assemblyName": "Caffeine",
       "sourceFileID": 11500000,
@@ -4816,6 +5072,30 @@
       "sourceFileID": 11500000,
       "sourceGuid": "08fffce1a269f1341a11ae4f55ca3c12",
       "dllFileID": 809191761,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Notifications.NotificationPoller",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "5b1e23d7276f496eb3debb21bb906db1",
+      "dllFileID": 898254408,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Notifications.Push.PushNativeReceiver",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "25ab4dcec2d4482faaa852f7f1bcce14",
+      "dllFileID": -1265663511,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Notifications.Push.WebPushReceiver",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "52c17f64cb5b41e7b39c191708d2fc15",
+      "dllFileID": -1811037649,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {
@@ -5280,6 +5560,14 @@
       "sourceFileID": 11500000,
       "sourceGuid": "4744f1728c6842146ae61db2c7a8cc5d",
       "dllFileID": 571136105,
+      "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
+    },
+    {
+      "typeName": "Caffeine.Services.Content.ErrorReporting.ErrorReportPump",
+      "assemblyName": "Caffeine",
+      "sourceFileID": 11500000,
+      "sourceGuid": "ba8b430289fad431ea51af2bb14e7ed3",
+      "dllFileID": 606696731,
       "dllGuid": "8ac8e203a0bb13147b5a2edd731298a3"
     },
     {

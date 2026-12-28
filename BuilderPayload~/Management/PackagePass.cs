@@ -272,7 +272,12 @@ namespace Caffeine.Editor.Management
                     SessionManager.VisionOSPackageInstalled = visionOSPackage is not null;
                     
                     VisionOSCheckFinished();
+                    return;
                 }
+
+                // Nothing else ends this builder: without this the card stays on
+                // "VisionOS Package Verification" until the author cancels.
+                AbortPackageStep($"Checking for {kVisionOSPackageName} failed", _listRequest);
             }
         }
 
@@ -449,7 +454,15 @@ namespace Caffeine.Editor.Management
             EditorApplication.update -= OnAddPackage;
             if (_addRequest.Status != StatusCode.Failure) return;
             
-            Debug.Log("Aborting - Failed to add VisionOS Package");
+            AbortPackageStep("Adding a package failed", _addRequest);
+        }
+
+        // Puts the reason on the platform's card, then exits 1: the supervisor
+        // tries again, since a package server or network fault can pass.
+        private static void AbortPackageStep(string what, Request request)
+        {
+            var reason = request.Error != null ? request.Error.message : request.Status.ToString();
+            LogImmediate($"{what}: {reason}");
             EditorApplication.Exit(1);
         }
 

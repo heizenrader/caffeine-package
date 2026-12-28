@@ -29,7 +29,7 @@ Spawns a copy of a configured prefab at the given world position and Euler rotat
 | prefab | GameObject | The prefab to spawn. |
 
 :::tip Embedded Flow Graphs are auto-initialized
-If the prefab contains GameObjects with `EdXR_SceneGraph` components, those graphs are copied at runtime (so they don't share state with the prefab) and initialized on the new instance. References to prefab-internal GameObjects are remapped to the corresponding instance children.
+If the prefab contains GameObjects with `EdXR_SceneGraph` components, those graphs are copied at runtime (so they don't share state with the prefab) and initialized on the new instance. References to prefab-internal GameObjects are remapped to the corresponding instance children. Lifecycle events on those graphs fire for the new instance — [On Enable](/docs/Flow/Nodes/Events/on-enable) and [Start](/docs/Flow/Nodes/Events/start) both run at spawn.
 :::
 
 :::warning Plain Instantiate isn't networked

@@ -23,5 +23,5 @@ These nodes affect the viewer only on builds and devices that support AR. On pla
 
 ## See also
 
-- [XR](/docs/Flow/Nodes/Components/XR) — VR-specific controls (laser pointer, etc.)
+- [XR](/docs/category/xr) — VR-specific controls (laser pointer, etc.)
 - [Is Platform](/docs/Flow/Nodes/Logic/is-platform) — branch on the runtime platform

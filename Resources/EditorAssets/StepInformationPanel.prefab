@@ -1405,7 +1405,7 @@ MonoBehaviour:
   m_text: Media
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 2180264, guid: a326ee3a94de2bb409ce6fb086f87457, type: 2}
+  m_sharedMaterial: {fileID: 6876322437200512134, guid: 2804aaeae2b2a504898dd7c89eb927bf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
