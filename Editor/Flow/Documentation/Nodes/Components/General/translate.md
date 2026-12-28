@@ -14,7 +14,7 @@ Moves a Transform by a direction vector each time the node runs. Use it for incr
 | Port | Type | Description |
 |---|---|---|
 | target    | Transform | The Transform to move. |
-| direction | Vector3   | Direction and magnitude to translate by. |
+| direction | Vector3   | Direction and magnitude to translate by. When the port is unconnected, the value set directly on the node is used. |
 
 ## Inspector parameters
 

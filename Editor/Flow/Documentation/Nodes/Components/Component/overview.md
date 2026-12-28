@@ -5,7 +5,7 @@ sidebar_label: Overview
 
 # Component Nodes
 
-These nodes are the **Component analog of the [GameObject list nodes](/docs/Flow/Nodes/Components/GameObject)**. Where [Get Component](/docs/Flow/Nodes/Components/GameObject/get-component) fetches one component off a GameObject, [Get Components](./get-components) fetches *all* of them of a given type as a `List<Component>` — then you add, remove, get, count, and iterate that list the same way you would a GameObject list.
+These nodes are the **Component analog of the [GameObject list nodes](/docs/category/gameobject)**. Where [Get Component](/docs/Flow/Nodes/Components/GameObject/get-component) fetches one component off a GameObject, [Get Components](./get-components) fetches *all* of them of a given type as a `List<Component>` — then you add, remove, get, count, and iterate that list the same way you would a GameObject list.
 
 ## How the list stays typed
 
@@ -32,4 +32,4 @@ The component dropdown offers the same set as [Get Component](/docs/Flow/Nodes/C
 
 - [For Each Component](/docs/Flow/Nodes/Logic/for-each-component) — iterate the list, one typed element at a time
 - [Component List](/docs/Flow/Nodes/Variables/component-list) — a mutable component list you populate and reuse
-- [GameObject nodes](/docs/Flow/Nodes/Components/GameObject) — the GameObject equivalents these mirror
+- [GameObject nodes](/docs/category/gameobject) — the GameObject equivalents these mirror

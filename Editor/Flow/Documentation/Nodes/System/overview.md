@@ -9,9 +9,9 @@ System nodes expose engine-level and runtime utilities — current date and time
 
 Subgrouped by purpose:
 
-- **[Time](./Time)** — current date / time getters in several forms (custom-formatted full clock, simple display variants).
-- **[Performance](./Performance)** — runtime performance settings (currently: foveated rendering for VR).
-- **[Experience](./Experience)** — runtime controls for the experience itself (pause / resume).
+- **[Time](/docs/category/time)** — current date / time getters in several forms (custom-formatted full clock, simple display variants).
+- **[Performance](/docs/category/performance)** — runtime performance settings (currently: foveated rendering for VR).
+- **[Experience](/docs/category/experience)** — runtime controls for the experience itself (pause / resume).
 
 ## Nodes
 

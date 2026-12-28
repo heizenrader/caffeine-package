@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.26-rc.5] - 12.27.2026
+
+### Improved
+- **Opens in Unity 6000.3.** The same package now works in Unity 6000.0 and 6000.3. Publishing courses from 6000.3 is still being tested.
+
+### Fixed
+- **Imported courses keep every node.** Newer nodes, such as Mark Course Complete and the Timeline and LMS nodes, could go missing when a course was imported.
+- **Small downloads no longer freeze Unity.**
+- **Timed Kick and Delay stop when their course closes.**
+- **The EdXR Patient's monitor and avatar use the right materials and textures.**
+- **The publishing page shows its clock icon.**
+- **Android apps with the patient simulator meet Google Play's 16 KB page size rule.**
+
 ## [1.1.26-rc.4] - 12.23.2026
 
 ### New

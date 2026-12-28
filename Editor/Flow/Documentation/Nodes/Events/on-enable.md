@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # On Enable
 
-Fires every time the host GameObject is enabled (or re-enabled) — once on initial activation, and again every time `SetActive(true)` is called after an `SetActive(false)`. Use it for "wake back up" logic that should rerun on every activation.
+Fires every time the host GameObject is enabled (or re-enabled) — once on initial activation, and again every time `SetActive(true)` is called after an `SetActive(false)`. This includes prefab instances spawned at runtime via [Instantiate](/docs/Flow/Nodes/Components/GameObject/instantiate) — the event fires on the new instance at spawn. Use it for "wake back up" logic that should rerun on every activation.
 
 **Category:** Event (Lifecycle)
 **Component / Source:** Built-in
