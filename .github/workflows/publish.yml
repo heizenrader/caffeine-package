@@ -12,6 +12,10 @@ name: Publish
 # runs in the GitHub Environment `prod` (target prod) or `dev` (target dev); the signing and publish
 # secrets live in those environments, whose deployment-branch policy limits them to the deploy branches.
 #
+# A run started by hand on deploy-dev can take the package from a finished "Package build" run in
+# heizenrader/edxr-release (input build_run) instead of from this branch's files. That build is made from
+# source; every step below is the same for it. It goes to the test channel only.
+#
 # Every step stops the run before anything is published: the release checks, the pack, the
 # signature, the LFS guard and the publish itself.
 
@@ -26,6 +30,10 @@ on:
         type: choice
         options: [dev, prod]
         default: dev
+      build_run:
+        description: Publish the package made by this edxr-release "Package build" run (its number in the address). Empty publishes this branch's files
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -51,6 +59,7 @@ jobs:
     env:
       TARGET: ${{ github.event_name == 'push' && 'prod' || inputs.target }}
       CHANNEL: ${{ github.ref == 'refs/heads/deploy-prod' && 'unity' || 'unity-dev' }}
+      BUILD_RUN: ${{ inputs.build_run }}
     steps:
       - name: Refuse a target this ref may not publish to
         run: |
@@ -62,17 +71,54 @@ jobs:
                 exit 1
               fi ;;
           esac
-          echo "publishing $PACKAGE_NAME to channel $CHANNEL on $TARGET from $GITHUB_REF"
+          if [ -n "$BUILD_RUN" ]; then
+            [[ "$BUILD_RUN" =~ ^[0-9]+$ ]] || { echo "::error::build_run must be the run's number"; exit 1; }
+            [ "$GITHUB_REF" = refs/heads/deploy-dev ] || { echo "::error::a finished build may only go to the test channel, from deploy-dev; this run is on $GITHUB_REF"; exit 1; }
+          fi
+          echo "publishing $PACKAGE_NAME to channel $CHANNEL on $TARGET from ${BUILD_RUN:+build $BUILD_RUN, by }$GITHUB_REF"
 
       # LFS must be real: a tarball of LFS pointers would install a broken package for every customer.
       - name: Check out with LFS
+        if: inputs.build_run == ''
         id: checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           lfs: true
           persist-credentials: false
 
+      - name: Token to read the finished build (GitHub App, read-only, 1 hour)
+        if: inputs.build_run != ''
+        id: build-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        with:
+          app-id: ${{ vars.CI_MODULES_APP_ID }}
+          private-key: ${{ secrets.CI_MODULES_APP_KEY }}
+          owner: heizenrader
+          repositories: edxr-release
+          permission-actions: read
+
+      # Only a successful run of that one workflow on edxr-release's main counts, and only for this package.
+      - name: Take the package from the finished build
+        if: inputs.build_run != ''
+        id: take
+        env:
+          GH_TOKEN: ${{ steps.build-token.outputs.token }}
+        run: |
+          run=$(gh api "repos/heizenrader/edxr-release/actions/runs/$BUILD_RUN" --jq '[.path, .head_branch, .conclusion, .head_sha] | join(" ")')
+          case "$run" in
+            ".github/workflows/package-build.yml main success "*) ;;
+            *) echo "::error::run $BUILD_RUN is not a successful package build on main: $run"; exit 1 ;;
+          esac
+          gh run download "$BUILD_RUN" --repo heizenrader/edxr-release --name package-not-published --dir "$RUNNER_TEMP/build"
+          unzip -q "$RUNNER_TEMP/build/package.zip" -d "$GITHUB_WORKSPACE"
+          rm -rf "$RUNNER_TEMP/build"
+          git init -q . && git add -A -f .   # the release checks read git's list of files (R12); nothing is committed
+          name=$(jq -r .name package.json); version=$(jq -r .version package.json)
+          [ "$name" = "$PACKAGE_NAME" ] || { echo "::error::run $BUILD_RUN made $name, not $PACKAGE_NAME"; exit 1; }
+          echo "$name $version, made from source by https://github.com/heizenrader/edxr-release/actions/runs/$BUILD_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Refuse LFS pointer files in the checkout
+        if: inputs.build_run == ''
         id: lfs
         run: |
           git lfs ls-files --name-only > "$RUNNER_TEMP/lfs-files.txt"
@@ -280,7 +326,7 @@ jobs:
         env:
           ALERT_KEY_PROD: ${{ secrets.EDXR_ALERT_API_KEY }}
           ALERT_KEY_DEV: ${{ secrets.EDXR_ALERT_API_KEY_DEV }}
-          OUT_CHECKOUT: ${{ steps.checkout.outcome }}
+          OUT_CHECKOUT: ${{ (steps.take.outcome == 'failure' || steps.build-token.outcome == 'failure') && 'failure' || steps.checkout.outcome }}
           OUT_CHECK: ${{ steps.check.outcome }}
           OUT_PACK: ${{ steps.pack.outcome }}
           OUT_SIGNED: ${{ steps.signed.outcome }}
