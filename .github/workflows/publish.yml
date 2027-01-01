@@ -34,6 +34,12 @@ on:
         description: Publish the package made by this edxr-release "Package build" run (its number in the address). Empty publishes this branch's files
         required: false
         type: string
+      package:
+        description: The package that build_run made
+        required: false
+        type: choice
+        options: [com.caffeine, com.caffeine.pulse]
+        default: com.caffeine
 
 permissions:
   contents: read
@@ -44,7 +50,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PACKAGE_NAME: com.caffeine
+  # a push and this branch's files are always com.caffeine; com.caffeine.pulse only comes from a finished build
+  PACKAGE_NAME: ${{ inputs.package || 'com.caffeine' }}
   # edxr-cli commit that has `edxr package check`, the publish readback (R15), the /v1 package paths (#94) and the start-upload retry (#115). It also has the production server check (#130). Bump it on purpose.
   EDXR_CLI_REF: 92a99b3b4dd3b0709191940ded9f2df476f9b707
   # UPM CLI release, checksum-verified (the same pin as nightly.yml).
@@ -74,6 +81,8 @@ jobs:
           if [ -n "$BUILD_RUN" ]; then
             [[ "$BUILD_RUN" =~ ^[0-9]+$ ]] || { echo "::error::build_run must be the run's number"; exit 1; }
             [ "$GITHUB_REF" = refs/heads/deploy-dev ] || { echo "::error::a finished build may only go to the test channel, from deploy-dev; this run is on $GITHUB_REF"; exit 1; }
+          elif [ "$PACKAGE_NAME" != com.caffeine ]; then
+            echo "::error::$PACKAGE_NAME isn't in this repository: give build_run"; exit 1
           fi
           echo "publishing $PACKAGE_NAME to channel $CHANNEL on $TARGET from ${BUILD_RUN:+build $BUILD_RUN, by }$GITHUB_REF"
 
@@ -306,8 +315,9 @@ jobs:
         # piped to tee: pipefail, or a failing command would report success through the pipe
         shell: bash --noprofile --norc -eo pipefail {0}
         env:
-          EDXR_API_KEY_PROD: ${{ secrets.EDXR_API_KEY }}
-          EDXR_API_KEY_DEV: ${{ secrets.EDXR_API_KEY_DEV }}
+          # a key publishes one package
+          EDXR_API_KEY_PROD: ${{ inputs.package == 'com.caffeine.pulse' && secrets.EDXR_API_KEY_PULSE || secrets.EDXR_API_KEY }}
+          EDXR_API_KEY_DEV: ${{ inputs.package == 'com.caffeine.pulse' && secrets.EDXR_API_KEY_PULSE_DEV || secrets.EDXR_API_KEY_DEV }}
         run: |
           # the publish key is read only from EDXR_API_KEY; each registry has its own package-bound key
           if [ "$TARGET" = prod ]; then
